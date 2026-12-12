@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#111111" />
+  <defs>
+    <linearGradient id="webflown-w" x1="10" y1="18" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4E1A" />
+      <stop offset="50%" stop-color="#FF9B2F" />
+      <stop offset="100%" stop-color="#FF551A" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M12 20L21.5 44L32 25L42.5 44L52 20"
+    stroke="url(#webflown-w)"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
