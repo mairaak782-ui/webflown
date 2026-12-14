@@ -4,7 +4,7 @@ export function AfterEffectsBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden bg-[#180C08]"
     >
-      {/* Rich Sunset Vermilion to Warm Amber Gradient Field (Inspired by Reference Composition) */}
+      {/* Rich Sunset Vermilion to Warm Amber Gradient Field */}
       <div
         className="absolute inset-0"
         style={{
@@ -13,20 +13,20 @@ export function AfterEffectsBackdrop() {
         }}
       />
 
-      {/* Smooth Breathing Sunset Glow Aura (GPU-Composited) */}
+      {/* Ambient Warm Halo */}
       <div
-        className="animate-sunset-aura absolute -top-[18%] left-[12%] h-[110%] w-[76%] rounded-full"
+        className="absolute -top-[16%] left-[12%] h-[108%] w-[76%] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(255, 160, 58, 0.44) 0%, rgba(255, 85, 26, 0.22) 45%, rgba(255, 85, 26, 0) 75%)',
+            'radial-gradient(circle, rgba(255, 160, 58, 0.42) 0%, rgba(255, 85, 26, 0.2) 45%, rgba(255, 85, 26, 0) 75%)',
         }}
       />
 
-      {/* Restrained Flowing Sunset Light Curves */}
+      {/* Crisp Flowing Sunset Light Curves */}
       <svg
         viewBox="0 0 1600 720"
         preserveAspectRatio="none"
-        className="animate-gold-ribbon absolute -left-[6%] top-[6%] h-[92%] w-[116%] opacity-75"
+        className="absolute -left-[4%] top-[6%] h-[92%] w-[112%] opacity-70"
       >
         <defs>
           <linearGradient id="sunset-silk-1" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -52,12 +52,12 @@ export function AfterEffectsBackdrop() {
         />
       </svg>
 
-      {/* Slow Diagonal Frosted Glass Light Sweep */}
+      {/* Lightweight Transform-Only Glass Light Sweep */}
       <div
         className="animate-glass-sweep absolute inset-y-0 left-0 w-1/3"
         style={{
           background:
-            'linear-gradient(90deg, rgba(255,248,242,0) 0%, rgba(255,248,242,0.09) 50%, rgba(255,248,242,0) 100%)',
+            'linear-gradient(90deg, rgba(255,248,242,0) 0%, rgba(255,248,242,0.08) 50%, rgba(255,248,242,0) 100%)',
         }}
       />
 

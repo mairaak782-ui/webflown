@@ -46,7 +46,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? 'border-b border-[#33211C] bg-[#0E0908]/88 backdrop-blur-md'
+          ? 'border-b border-[#33211C] bg-[#0E0908]/95'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -106,7 +106,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#FFF8F2]/20 bg-[#18100E]/80 text-[#FFF8F2] backdrop-blur-md transition-colors hover:border-[#FF551A] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#FFF8F2]/20 bg-[#18100E] text-[#FFF8F2] transition-colors hover:border-[#FF551A] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -117,7 +117,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="border-t border-[#33211C] bg-[#0E0908]/95 px-6 py-6 backdrop-blur-md lg:hidden"
+          className="border-t border-[#33211C] bg-[#0E0908]/98 px-6 py-6 lg:hidden"
         >
           <div className="flex flex-col gap-2">
             {studioConfig.navigation.map((item) => (

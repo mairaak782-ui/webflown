@@ -30,13 +30,19 @@ export function StudioLogo({
         style={{ width: size, height: size }}
       >
         {!imgFailed ? (
-          <img
-            src={studioConfig.brand.logoImage}
-            alt="Webflown logo"
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover"
-          />
+          <picture className="h-full w-full">
+            <source srcSet={studioConfig.brand.logoWebp} type="image/webp" />
+            <img
+              src={studioConfig.brand.logoImage}
+              alt="Webflown logo"
+              width={size}
+              height={size}
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover"
+            />
+          </picture>
         ) : (
           <span className="font-sans text-sm font-bold tracking-tight text-[#FFF8F2]">
             Web<span className="text-[#FF551A]">flown</span>
@@ -54,14 +60,20 @@ export function StudioLogo({
         style={{ width: size, height: size }}
       >
         {!imgFailed ? (
-          <img
-            src={studioConfig.brand.logoImage}
-            alt={showWordmark ? '' : 'Webflown logo'}
-            aria-hidden={showWordmark ? true : undefined}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full scale-[1.52] translate-y-[14%] object-cover"
-          />
+          <picture className="h-full w-full">
+            <source srcSet={studioConfig.brand.logoSmallWebp} type="image/webp" />
+            <img
+              src={studioConfig.brand.logoImage}
+              alt={showWordmark ? '' : 'Webflown logo'}
+              aria-hidden={showWordmark ? true : undefined}
+              width={size}
+              height={size}
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full scale-[1.52] translate-y-[14%] object-cover"
+            />
+          </picture>
         ) : (
           <span className="font-sans text-base font-extrabold text-[#FF551A]">W</span>
         )}

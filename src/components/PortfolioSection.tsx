@@ -59,13 +59,9 @@ function ClientCaseStudyCard({ project }: { project: PortfolioProject }) {
       </div>
 
       {/* Browser Mockup Showing Authentic Decent Disposal Screenshot */}
-      <div className="border-b border-[#33211C] bg-[#0E0908] p-5 sm:p-8 lg:p-10">
-        <div
-          className={`mx-auto transition-[max-width] duration-300 ${
-            viewportMode === 'mobile' ? 'max-w-[360px]' : 'max-w-full'
-          }`}
-        >
-          <div className="overflow-hidden rounded-xl border border-[#33211C] bg-[#18100E]">
+      <div className="border-b border-[#33211C] bg-[#0E0908] bg-[radial-gradient(ellipse_at_top,rgba(255,85,26,0.12),transparent_68%)] p-5 sm:p-8 lg:p-10">
+        {viewportMode === 'desktop' ? (
+          <div className="mx-auto max-w-full overflow-hidden rounded-xl border border-[#33211C] bg-[#140D0B] shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
             <div className="flex items-center justify-between gap-3 border-b border-[#33211C] bg-[#140D0B] px-4 py-2.5">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#33211C]" />
@@ -94,15 +90,31 @@ function ClientCaseStudyCard({ project }: { project: PortfolioProject }) {
               </a>
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0E0908]">
+            {/* 12:5 frames 100% of the wide header, headline, forklift & WhatsApp CTA cleanly */}
+            <div className="relative aspect-[12/5] w-full overflow-hidden bg-[#08090B]">
               {!previewFailed ? (
-                <img
-                  src={project.previewImage}
-                  alt={project.previewImageAlt}
-                  referrerPolicy="no-referrer"
-                  onError={() => setPreviewFailed(true)}
-                  className="h-full w-full object-cover object-top"
-                />
+                <>
+                  <picture className="h-full w-full">
+                    {project.previewWebp && (
+                      <source srcSet={project.previewWebp} type="image/webp" />
+                    )}
+                    <img
+                      src={project.previewImage}
+                      alt={project.previewImageAlt}
+                      width={1343}
+                      height={642}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setPreviewFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </picture>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#0E0908]/40 to-transparent ring-1 ring-inset ring-[#FFF8F2]/5"
+                  />
+                </>
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#18100E] to-[#0E0908] p-8">
                   <p className="font-editorial text-2xl text-[#FFF8F2]">{project.projectName}</p>
@@ -110,7 +122,76 @@ function ClientCaseStudyCard({ project }: { project: PortfolioProject }) {
               )}
             </div>
           </div>
-        </div>
+        ) : (
+          /* Realistic Mobile Phone Viewport Preview */
+          <div className="mx-auto max-w-[360px] rounded-[28px] border-[3px] border-[#33211C] bg-[#0B0B0D] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+            <div className="mx-auto mb-2 h-1.5 w-14 rounded-full bg-[#33211C]" aria-hidden="true" />
+            <div className="overflow-hidden rounded-[18px] border border-[#33211C]/70 bg-[#0E0D11]">
+              <div className="flex items-center justify-between border-b border-[#33211C]/70 bg-[#140D0B] px-3 py-2">
+                <span className="truncate font-mono text-[10px] text-[#CBB5A8]">
+                  {project.domainLabel}
+                </span>
+                <a
+                  href={project.liveWebsiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${project.projectName} on mobile`}
+                  className="text-[#FFA03A]"
+                >
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08090B]">
+                {!previewFailed ? (
+                  <picture className="h-full w-full">
+                    {project.previewWebp && (
+                      <source srcSet={project.previewWebp} type="image/webp" />
+                    )}
+                    <img
+                      src={project.previewImage}
+                      alt={project.previewImageAlt}
+                      width={1343}
+                      height={642}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setPreviewFailed(true)}
+                      className="h-full w-full origin-top-left scale-[1.06] object-cover object-[12%_top]"
+                    />
+                  </picture>
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-[#18100E] p-4">
+                    <p className="font-editorial text-xl text-[#FFF8F2]">{project.projectName}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-2.5 border-t border-[#33211C]/70 bg-[#120C0A] p-4">
+                <p className="text-[10px] font-medium tracking-[0.16em] text-[#FFA03A]">
+                  MOBILE EXPERIENCE · EN / اردو
+                </p>
+                <div className="grid grid-cols-2 gap-2 text-[11px] text-[#FFF8F2]">
+                  <div className="rounded-lg border border-[#33211C] bg-[#18100E] px-2.5 py-2">
+                    Lifting &amp; Shifting
+                  </div>
+                  <div className="rounded-lg border border-[#33211C] bg-[#18100E] px-2.5 py-2">
+                    Scrap Rates
+                  </div>
+                </div>
+                <a
+                  href={project.liveWebsiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full bg-[#FF551A] px-4 py-2 text-xs font-semibold text-[#FFF8F2]"
+                >
+                  <span>Visit Live Website</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Client Success Story & Business Growth Details */}
@@ -251,16 +332,59 @@ function WebsiteShowcaseCarousel({
         <div className="overflow-hidden rounded-xl border border-[#33211C] bg-[#18100E] lg:col-span-8">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#111111]">
             {!failedImages[currentSlide.id] ? (
-              <img
-                key={currentSlide.id}
-                src={currentSlide.image}
-                alt={currentSlide.imageAlt}
-                referrerPolicy="no-referrer"
-                onError={() =>
-                  setFailedImages((prev) => ({ ...prev, [currentSlide.id]: true }))
-                }
-                className="h-full w-full object-cover object-top transition-opacity duration-300"
-              />
+              currentSlide.id === 'slide-decent-disposal' ? (
+                <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_top,rgba(255,85,26,0.16),transparent_65%)] bg-[#0E0908] p-3 sm:p-6">
+                  <div className="w-full overflow-hidden rounded-lg border border-[#33211C] bg-[#140D0B] shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+                    <div className="flex items-center justify-between border-b border-[#33211C] bg-[#140D0B] px-3 py-1.5">
+                      <div className="flex items-center gap-1" aria-hidden="true">
+                        <span className="h-2 w-2 rounded-full bg-[#33211C]" />
+                        <span className="h-2 w-2 rounded-full bg-[#33211C]" />
+                        <span className="h-2 w-2 rounded-full bg-[#FF551A]/85" />
+                      </div>
+                      <span className="font-mono text-[10px] text-[#CBB5A8]">
+                        decentdisposal.pk
+                      </span>
+                      <span className="w-6" aria-hidden="true" />
+                    </div>
+                    <div className="relative aspect-[12/5] w-full overflow-hidden bg-[#08090B]">
+                      <picture className="h-full w-full">
+                        {currentSlide.imageWebp && (
+                          <source srcSet={currentSlide.imageWebp} type="image/webp" />
+                        )}
+                        <img
+                          key={currentSlide.id}
+                          src={currentSlide.image}
+                          alt={currentSlide.imageAlt}
+                          width={1343}
+                          height={642}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [currentSlide.id]: true }))
+                          }
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </picture>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <img
+                  key={currentSlide.id}
+                  src={currentSlide.image}
+                  alt={currentSlide.imageAlt}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() =>
+                    setFailedImages((prev) => ({ ...prev, [currentSlide.id]: true }))
+                  }
+                  className="h-full w-full object-cover object-top"
+                />
+              )
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-[#18100E] p-8">
                 <p className="font-editorial text-2xl text-[#FFF8F2]">{currentSlide.title}</p>
@@ -335,13 +459,24 @@ function WebsiteShowcaseCarousel({
             >
               <div className="h-11 w-16 shrink-0 overflow-hidden rounded-lg bg-[#0E0908]">
                 {!failedImages[slide.id] ? (
-                  <img
-                    src={slide.image}
-                    alt=""
-                    aria-hidden="true"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top"
-                  />
+                  <picture className="h-full w-full">
+                    {slide.imageWebp && <source srcSet={slide.imageWebp} type="image/webp" />}
+                    <img
+                      src={slide.image}
+                      alt=""
+                      aria-hidden="true"
+                      width={128}
+                      height={72}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className={
+                        slide.id === 'slide-decent-disposal'
+                          ? 'h-full w-full origin-top-left scale-[1.1] object-cover object-[14%_top]'
+                          : 'h-full w-full object-cover object-top'
+                      }
+                    />
+                  </picture>
                 ) : null}
               </div>
               <div className="min-w-0">

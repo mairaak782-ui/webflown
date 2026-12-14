@@ -3,6 +3,10 @@
  * Edit brand details, colors, services, skills, portfolio projects,
  * showcase carousel slides, blog articles, FAQs, or contact channels here.
  */
+import carouselArchImg from '../assets/images/carousel_architecture_web_1797094574792.webp';
+import carouselEcomImg from '../assets/images/carousel_ecommerce_editorial_web_1797094572166.webp';
+import carouselSaasImg from '../assets/images/carousel_saas_landing_web_1797094575397.webp';
+import heroPortraitImg from '../assets/images/hero_niqab_sunset_silhouette_1797092666116.webp';
 
 export interface ServiceItem {
   id: string;
@@ -24,6 +28,7 @@ export interface PortfolioProject {
   clientImpactHighlights: string[];
   deliverables: string[];
   previewImage: string;
+  previewWebp?: string;
   previewImageAlt: string;
   domainLabel: string;
 }
@@ -35,6 +40,7 @@ export interface ShowcaseSlide {
   category: string;
   description: string;
   image: string;
+  imageWebp?: string;
   imageAlt: string;
   presetService: string;
   liveUrl?: string;
@@ -78,6 +84,8 @@ export const studioConfig = {
     businessName: 'Webflown',
     wordmark: 'Webflown',
     logoImage: '/assets/aistudio/image_bf74ee9b.png',
+    logoWebp: '/assets/aistudio/image_bf74ee9b.webp',
+    logoSmallWebp: '/assets/aistudio/image_bf74ee9b_sm.webp',
     founderName: 'Maira',
     professionalTitle: 'Founder & Web Developer',
     tagline: 'Thoughtful Websites. Stronger Digital Presence.',
@@ -139,7 +147,7 @@ export const studioConfig = {
     primaryCta: 'Start Your Project',
     secondaryCta: 'Explore My Work',
     availability: 'Available for New Projects',
-    portraitImage: '/src/assets/images/hero_niqab_sunset_silhouette_1797092666116.jpg',
+    portraitImage: heroPortraitImg,
     portraitAlt:
       'Dramatic editorial silhouette portrait of a modest founder wearing a black hijab and black niqab against a glowing burnt-orange and amber studio backdrop',
   },
@@ -238,6 +246,7 @@ export const studioConfig = {
           'Direct WhatsApp & inquiry flow',
         ],
         previewImage: '/assets/aistudio/image_390f4878.png',
+        previewWebp: '/assets/aistudio/image_390f4878.webp',
         previewImageAlt:
           'Decent Disposal live website interface showing Lifting & Shifting Service, navigation bar, and direct WhatsApp call-to-action',
         domainLabel: 'decentdisposal.pk',
@@ -252,6 +261,7 @@ export const studioConfig = {
         description:
           'Production client website featuring lifting & shifting services, bilingual navigation, scrap rates, and instant WhatsApp quote requests.',
         image: '/assets/aistudio/image_390f4878.png',
+        imageWebp: '/assets/aistudio/image_390f4878.webp',
         imageAlt: 'Decent Disposal live website screenshot',
         presetService: 'Business Website',
         liveUrl: 'https://decentdisposal.pk',
@@ -263,7 +273,7 @@ export const studioConfig = {
         category: 'Portfolio Website · Editorial Dark Theme',
         description:
           'Architectural portfolio layout built around atmospheric full-bleed project photography, refined serif hierarchy, and studio storytelling.',
-        image: '/src/assets/images/carousel_architecture_web_1797094574792.jpg',
+        image: carouselArchImg,
         imageAlt: 'Luxury architecture and interior design website UI showcase',
         presetService: 'Portfolio Website',
       },
@@ -274,7 +284,7 @@ export const studioConfig = {
         category: 'Landing Page · Conversion Architecture',
         description:
           'High-contrast product landing experience highlighting interactive dashboard previews, crisp feature grids, and streamlined trial signups.',
-        image: '/src/assets/images/carousel_saas_landing_web_1797094575397.jpg',
+        image: carouselSaasImg,
         imageAlt: 'Modern dark SaaS product landing page UI showcase',
         presetService: 'Landing Page',
       },
@@ -285,7 +295,7 @@ export const studioConfig = {
         category: 'Website Redesign · Minimalist Editorial',
         description:
           'Clean luxury storefront concept balancing warm ivory whitespace, editorial product framing, and distraction-free browsing.',
-        image: '/src/assets/images/carousel_ecommerce_editorial_web_1797094572166.jpg',
+        image: carouselEcomImg,
         imageAlt: 'Minimalist luxury fragrance e-commerce website UI showcase',
         presetService: 'Website Redesign',
       },

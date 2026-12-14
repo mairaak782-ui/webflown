@@ -44,13 +44,20 @@ export function AboutSection() {
                   {/* Official Webflown Logo Artwork Replacing Generic Placeholder Sign */}
                   <div className="my-auto flex flex-col items-center justify-center py-4">
                     {!logoFailed ? (
-                      <img
-                        src={studioConfig.brand.logoImage}
-                        alt="Webflown official brand emblem"
-                        referrerPolicy="no-referrer"
-                        onError={() => setLogoFailed(true)}
-                        className="h-60 w-60 rounded-2xl object-contain sm:h-72 sm:w-72"
-                      />
+                      <picture>
+                        <source srcSet={studioConfig.brand.logoWebp} type="image/webp" />
+                        <img
+                          src={studioConfig.brand.logoImage}
+                          alt="Webflown official brand emblem"
+                          width={512}
+                          height={512}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() => setLogoFailed(true)}
+                          className="h-60 w-60 rounded-2xl object-contain sm:h-72 sm:w-72"
+                        />
+                      </picture>
                     ) : (
                       <p className="font-sans text-4xl font-bold tracking-tight text-[#FFF8F2]">
                         Web<span className="text-[#FF551A]">flown</span>

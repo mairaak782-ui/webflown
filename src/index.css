@@ -43,7 +43,7 @@
   }
 }
 
-/* Pure GPU-composited motion animations (zero JS frame lag) */
+/* Lightweight transform-only animations (smooth 60fps, zero GPU texture bloat) */
 @keyframes kinetic-marquee {
   0% {
     transform: translate3d(0%, 0, 0);
@@ -53,40 +53,12 @@
   }
 }
 
-@keyframes sunset-aura-pulse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) scale3d(1.06, 1.04, 1);
-    opacity: 0.95;
-  }
-}
-
 @keyframes glass-light-sweep {
   0% {
     transform: translate3d(-120%, 0, 0) skewX(-18deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.4;
-  }
-  55% {
-    opacity: 0.18;
   }
   100% {
-    transform: translate3d(240%, 0, 0) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-@keyframes gold-ribbon-drift {
-  0%, 100% {
-    transform: translate3d(0%, 0px, 0);
-  }
-  50% {
-    transform: translate3d(-4%, 8px, 0);
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
   }
 }
 
@@ -101,27 +73,14 @@
 
 .animate-kinetic-marquee {
   animation: kinetic-marquee 38s linear infinite;
-  will-change: transform;
-}
-
-.animate-sunset-aura {
-  animation: sunset-aura-pulse 11s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .animate-glass-sweep {
-  animation: glass-light-sweep 9s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-gold-ribbon {
-  animation: gold-ribbon-drift 18s ease-in-out infinite;
-  will-change: transform;
+  animation: glass-light-sweep 10s ease-in-out infinite;
 }
 
 .animate-subtle-orbit {
-  animation: subtle-orbit-cw 58s linear infinite;
-  will-change: transform;
+  animation: subtle-orbit-cw 64s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -130,9 +89,7 @@
   }
 
   .animate-kinetic-marquee,
-  .animate-sunset-aura,
   .animate-glass-sweep,
-  .animate-gold-ribbon,
   .animate-subtle-orbit {
     animation: none !important;
   }

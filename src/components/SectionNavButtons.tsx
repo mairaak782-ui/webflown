@@ -142,7 +142,7 @@ export function FloatingNavigator({ currentPath, onNavigate }: FloatingNavigator
   return (
     <nav
       aria-label="Section Quick Navigator"
-      className="fixed right-3 bottom-3 z-40 flex items-center gap-1.5 rounded-full border border-[#FFF8F2]/18 bg-[#120B09]/88 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.55)] backdrop-blur-md sm:right-6 sm:bottom-5"
+      className="fixed right-3 bottom-3 z-40 flex items-center gap-1.5 rounded-full border border-[#FFF8F2]/18 bg-[#120B09]/95 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.55)] sm:right-6 sm:bottom-5"
     >
       <button
         type="button"

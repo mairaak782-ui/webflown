@@ -1,5 +1,4 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useState } from 'react';
 import { studioConfig } from '../config/studioConfig';
 import { AfterEffectsBackdrop } from './AfterEffectsBackdrop';
@@ -23,7 +22,7 @@ export function HeroSection({
     <section id="home" className="bg-[#0E0908] pb-2">
       {/* Curved Editorial Hero Stage */}
       <div className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden rounded-b-[2rem] border-b border-[#FFF8F2]/15 bg-[#180C08] pt-28 pb-10 lg:min-h-[96vh] lg:rounded-b-[2.75rem] lg:pt-32 lg:pb-12">
-        {/* Sunset Gradient + Smooth GPU Motion Light Field */}
+        {/* Sunset Gradient + Lightweight Light Field */}
         <AfterEffectsBackdrop />
 
         {/* Centered Modest Editorial Silhouette Portrait Seamlessly Integrated */}
@@ -37,15 +36,14 @@ export function HeroSection({
             <img
               src={studioConfig.hero.portraitImage}
               alt=""
+              width={1376}
+              height={768}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setPortraitFailed(true)}
-              className="h-[84%] w-full object-cover object-top opacity-90 mix-blend-normal sm:h-[92%] lg:h-[96%]"
-              style={{
-                maskImage:
-                  'radial-gradient(62% 76% at 50% 48%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%)',
-                WebkitMaskImage:
-                  'radial-gradient(62% 76% at 50% 48%, #000 54%, rgba(0,0,0,0.45) 78%, transparent 100%)',
-              }}
+              className="h-[84%] w-full object-cover object-top opacity-92 sm:h-[92%] lg:h-[96%]"
             />
           ) : (
             <div className="mb-24 flex flex-col items-center opacity-30">
@@ -53,9 +51,16 @@ export function HeroSection({
             </div>
           )}
 
-          {/* Soft Scrim for Crisp Headline & Glass Panel Readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#140906]/78 via-[#140906]/18 to-[#140906]/68" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0908]/90 via-transparent to-[#180B07]/30" />
+          {/* Soft Radial & Directional Scrims for Seamless Blend + Typography Legibility */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(62% 76% at 50% 48%, transparent 50%, rgba(20, 9, 6, 0.62) 78%, rgba(14, 9, 8, 0.94) 100%)',
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#140906]/75 via-[#140906]/15 to-[#140906]/68" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0908]/92 via-transparent to-[#180B07]/30" />
         </div>
 
         <span className="sr-only">{studioConfig.hero.portraitAlt}</span>
@@ -63,12 +68,7 @@ export function HeroSection({
         {/* Main Hero Foreground: Left Bold Headline + Right Glassmorphic Card */}
         <div className="relative z-10 mx-auto my-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-6 py-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
           {/* Left Side: Strong Typographic Presence */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <p className="text-sm font-medium tracking-wide text-[#FFF8F2]/90 sm:text-base">
               {studioConfig.hero.introduction}
             </p>
@@ -95,24 +95,19 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onExploreWork}
-                className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#FFF8F2]/25 bg-[#180C08]/45 px-6 py-3 text-xs font-semibold tracking-wide text-[#FFF8F2] backdrop-blur-md transition-colors duration-200 hover:border-[#FFA03A] hover:bg-[#180C08]/70"
+                className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#FFF8F2]/25 bg-[#180C08]/72 px-6 py-3 text-xs font-semibold tracking-wide text-[#FFF8F2] transition-colors duration-200 hover:border-[#FFA03A] hover:bg-[#180C08]/90"
               >
                 {studioConfig.hero.secondaryCta}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-          </motion.div>
+          </div>
 
           <div className="hidden lg:col-span-2 lg:block" aria-hidden="true" />
 
           {/* Right Side: Frosted Glassmorphism Panel with Webflown Identity */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4"
-          >
-            <div className="rounded-2xl border border-[#FFF8F2]/20 bg-[#180B08]/45 p-6 shadow-[0_24px_60px_rgba(10,4,2,0.45)] backdrop-blur-md sm:p-7">
+          <div className="lg:col-span-4">
+            <div className="rounded-2xl border border-[#FFF8F2]/20 bg-[#180B08]/68 p-6 shadow-[0_24px_60px_rgba(10,4,2,0.45)] backdrop-blur-[6px] sm:p-7">
               <div className="flex items-center justify-between border-b border-[#FFF8F2]/15 pb-4">
                 <div className="flex items-center gap-2.5">
                   <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-[#FFA03A]" />
@@ -150,10 +145,10 @@ export function HeroSection({
                 <StudioLogo size={36} showWordmark={false} />
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Bottom Row: 4-Column Frosted Glass Service Strip */}
+        {/* Bottom Row: 4-Column Service Strip */}
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {studioConfig.services.items.map((service) => (
@@ -161,7 +156,7 @@ export function HeroSection({
                 key={service.id}
                 type="button"
                 onClick={() => onSelectService(service.inquiryPresetType)}
-                className="group flex cursor-pointer flex-col items-start rounded-xl border border-[#FFF8F2]/15 bg-[#140A07]/45 px-5 py-4 text-left backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFA03A]/70 hover:bg-[#1E0E0A]/70"
+                className="group flex cursor-pointer flex-col items-start rounded-xl border border-[#FFF8F2]/15 bg-[#140A07]/72 px-5 py-4 text-left transition-colors duration-200 hover:border-[#FFA03A]/70 hover:bg-[#1E0E0A]/90"
               >
                 <span className="font-mono text-xs font-medium text-[#FFA03A]">
                   {service.number}
