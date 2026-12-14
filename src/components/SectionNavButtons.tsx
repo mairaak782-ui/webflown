@@ -8,6 +8,7 @@ interface SectionStepControlsProps {
   nextId?: string;
   nextLabel?: string;
   isReturnTop?: boolean;
+  tone?: 'dark' | 'light';
 }
 
 export function scrollToSectionId(id: string) {
@@ -20,8 +21,8 @@ export function scrollToSectionId(id: string) {
 }
 
 /**
- * Inline Back & Forward Section Controls placed cleanly inside sections
- * so users can move backward or forward at any point without scrolling manually.
+ * Inline Back & Forward Section Controls placed cleanly at section endings
+ * to support effortless step-by-step browsing on both dark and warm ivory bands.
  */
 export function SectionStepControls({
   prevId,
@@ -29,16 +30,27 @@ export function SectionStepControls({
   nextId,
   nextLabel,
   isReturnTop = false,
+  tone = 'dark',
 }: SectionStepControlsProps) {
+  const isLight = tone === 'light';
+
   return (
-    <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#33211C] pt-6">
+    <div
+      className={`mt-12 flex flex-wrap items-center justify-between gap-3 border-t pt-6 ${
+        isLight ? 'border-[#35231D]/15' : 'border-[#35231D]'
+      }`}
+    >
       {prevId && prevLabel ? (
         <button
           type="button"
           onClick={() => scrollToSectionId(prevId)}
-          className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#33211C] bg-[#0E0908]/80 px-4 py-2 text-xs font-medium tracking-wide text-[#CBB5A8] transition-colors hover:border-[#FF551A]/70 hover:text-[#FFF8F2]"
+          className={`inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-medium tracking-wide transition-colors ${
+            isLight
+              ? 'border-[#35231D]/20 bg-[#FFFFFF]/80 text-[#35231D] hover:border-[#F15A24] hover:text-[#160D0A]'
+              : 'border-[#35231D] bg-[#24130F]/80 text-[#D7AD83] hover:border-[#F15A24] hover:text-[#FFFFFF]'
+          }`}
         >
-          <ArrowLeft className="h-3.5 w-3.5 text-[#FFA03A]" aria-hidden="true" />
+          <ArrowLeft className="h-3.5 w-3.5 text-[#F15A24]" aria-hidden="true" />
           <span>Back: {prevLabel}</span>
         </button>
       ) : (
@@ -49,13 +61,17 @@ export function SectionStepControls({
         <button
           type="button"
           onClick={() => scrollToSectionId(nextId)}
-          className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#33211C] bg-[#0E0908]/80 px-4 py-2 text-xs font-medium tracking-wide text-[#FFF8F2] transition-colors hover:border-[#FF551A] hover:text-[#FFA03A]"
+          className={`inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-medium tracking-wide transition-colors ${
+            isLight
+              ? 'border-[#35231D]/25 bg-[#160D0A] text-[#F5EFE7] hover:border-[#F15A24] hover:bg-[#24130F]'
+              : 'border-[#35231D] bg-[#24130F] text-[#FFFFFF] hover:border-[#F15A24] hover:text-[#D7AD83]'
+          }`}
         >
           <span>{isReturnTop ? 'Top: Home' : `Forward: ${nextLabel}`}</span>
           {isReturnTop ? (
-            <ArrowUp className="h-3.5 w-3.5 text-[#FF551A]" aria-hidden="true" />
+            <ArrowUp className="h-3.5 w-3.5 text-[#F15A24]" aria-hidden="true" />
           ) : (
-            <ArrowRight className="h-3.5 w-3.5 text-[#FF551A]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#F15A24]" aria-hidden="true" />
           )}
         </button>
       )}
@@ -68,10 +84,6 @@ interface FloatingNavigatorProps {
   onNavigate: (path: string, sectionId?: string) => void;
 }
 
-/**
- * Persistent compact Back / Forward navigator bar for effortless step-by-step
- * browsing across sections on '/' or history/page navigation on subpages.
- */
 export function FloatingNavigator({ currentPath, onNavigate }: FloatingNavigatorProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -142,26 +154,26 @@ export function FloatingNavigator({ currentPath, onNavigate }: FloatingNavigator
   return (
     <nav
       aria-label="Section Quick Navigator"
-      className="fixed right-3 bottom-3 z-40 flex items-center gap-1.5 rounded-full border border-[#FFF8F2]/18 bg-[#120B09]/95 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.55)] sm:right-6 sm:bottom-5"
+      className="fixed right-3 bottom-3 z-40 flex items-center gap-1 rounded-xl border border-[#35231D] bg-[#160D0A]/95 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.45)] sm:right-6 sm:bottom-5"
     >
       <button
         type="button"
         onClick={handleBack}
         disabled={isFirstSection}
         aria-label="Go Back"
-        className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium text-[#FFF8F2] transition-colors hover:bg-[#FFF8F2]/10 disabled:cursor-not-allowed disabled:opacity-35"
+        className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium text-[#F5EFE7] transition-colors hover:bg-[#24130F] disabled:cursor-not-allowed disabled:opacity-35"
       >
-        <ArrowLeft className="h-3.5 w-3.5 text-[#FFA03A]" aria-hidden="true" />
+        <ArrowLeft className="h-3.5 w-3.5 text-[#D7AD83]" aria-hidden="true" />
         <span>Back</span>
       </button>
 
-      <div className="hidden items-center gap-2 border-x border-[#FFF8F2]/12 px-3 sm:flex">
+      <div className="hidden items-center gap-2 border-x border-[#35231D] px-3 sm:flex">
         {currentPath === '/' ? (
           <>
-            <span className="font-mono text-[11px] text-[#FFA03A] tabular-nums">
+            <span className="font-mono text-[11px] text-[#F15A24] tabular-nums">
               {String(activeIndex + 1).padStart(2, '0')}/{String(totalSections).padStart(2, '0')}
             </span>
-            <span className="max-w-[110px] truncate text-xs font-medium text-[#FFF8F2]">
+            <span className="max-w-[115px] truncate text-xs font-medium text-[#F5EFE7]">
               {activeSection.label}
             </span>
           </>
@@ -169,7 +181,7 @@ export function FloatingNavigator({ currentPath, onNavigate }: FloatingNavigator
           <button
             type="button"
             onClick={() => onNavigate('/', 'home')}
-            className="cursor-pointer text-xs font-medium text-[#FFF8F2] hover:text-[#FFA03A]"
+            className="cursor-pointer text-xs font-medium text-[#F5EFE7] hover:text-[#F15A24]"
           >
             Home
           </button>
@@ -181,7 +193,7 @@ export function FloatingNavigator({ currentPath, onNavigate }: FloatingNavigator
         onClick={handleForward}
         disabled={isLastSection}
         aria-label="Go Forward"
-        className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FF551A] px-3.5 py-1.5 text-xs font-semibold text-[#FFF8F2] transition-colors hover:bg-[#FFA03A] hover:text-[#0E0908] disabled:cursor-not-allowed disabled:opacity-35"
+        className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F15A24] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#d84c1a] disabled:cursor-not-allowed disabled:opacity-35"
       >
         <span>Forward</span>
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

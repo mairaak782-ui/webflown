@@ -55,7 +55,7 @@ export function UnsubscribePage({ onBackHome }: UnsubscribePageProps) {
   };
 
   return (
-    <main className="min-h-[80vh] border-b border-[#33211C] bg-[#0E0908] pt-32 pb-24">
+    <main className="min-h-[80vh] border-b border-[#35231D] bg-[#160D0A] pt-32 pb-24 text-[#F5EFE7]">
       <div className="mx-auto max-w-[640px] px-6 lg:px-10">
         <div className="flex items-center justify-between gap-3">
           <button
@@ -67,30 +67,30 @@ export function UnsubscribePage({ onBackHome }: UnsubscribePageProps) {
                 onBackHome();
               }
             }}
-            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#33211C] bg-[#18100E] px-4 py-2 text-xs font-medium tracking-wide text-[#FFA03A] transition-colors hover:border-[#FF551A] hover:text-[#FFF8F2]"
+            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#35231D] bg-[#24130F] px-4 py-2 text-xs font-medium tracking-wide text-[#D7AD83] transition-colors hover:border-[#F15A24] hover:text-[#FFFFFF]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 text-[#F15A24]" aria-hidden="true" />
             <span>Back</span>
           </button>
 
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#33211C] bg-[#18100E] px-4 py-2 text-xs font-medium tracking-wide text-[#FFF8F2] transition-colors hover:border-[#FF551A] hover:text-[#FFA03A]"
+            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#35231D] bg-[#24130F] px-4 py-2 text-xs font-medium tracking-wide text-[#FFFFFF] transition-colors hover:border-[#F15A24]"
           >
             <span>Forward: Home</span>
-            <ArrowRight className="h-4 w-4 text-[#FF551A]" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-[#F15A24]" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-[#33211C] bg-[#18100E] p-8 sm:p-10">
-          <p className="text-xs font-medium tracking-[0.22em] text-[#FFA03A]">
-            {studioConfig.brand.wordmark.toUpperCase()}
+        <div className="mt-10 rounded-2xl border border-[#35231D] bg-[#24130F] p-8 sm:p-10">
+          <p className="font-mono text-xs font-medium tracking-[0.22em] text-[#F15A24] uppercase">
+            {studioConfig.brand.wordmark}
           </p>
-          <h1 className="mt-4 font-editorial text-3xl font-medium text-[#FFF8F2] sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-bold text-[#FFFFFF] sm:text-4xl">
             Manage Update Preferences
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#CBB5A8]">
+          <p className="mt-3 text-sm leading-relaxed text-[#D7AD83]">
             Enter your email address below to unsubscribe from {studioConfig.brand.businessName}{' '}
             updates.
           </p>
@@ -98,9 +98,9 @@ export function UnsubscribePage({ onBackHome }: UnsubscribePageProps) {
           {doneMessage ? (
             <div
               role="status"
-              className="mt-8 flex items-start gap-3 rounded-xl border border-[#FF551A]/45 bg-[#0E0908] p-5 text-sm text-[#FFF8F2]"
+              className="mt-8 flex items-start gap-3 rounded-xl border border-[#F15A24]/45 bg-[#160D0A] p-5 text-sm text-[#FFFFFF]"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#FFA03A]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#F15A24]" />
               <span>{doneMessage}</span>
             </div>
           ) : (
@@ -108,7 +108,7 @@ export function UnsubscribePage({ onBackHome }: UnsubscribePageProps) {
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-red-400/40 bg-red-950/30 p-3.5 text-sm text-red-200"
+                  className="flex items-start gap-2.5 rounded-lg border border-red-400/40 bg-red-950/35 p-3.5 text-sm text-red-200"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
                   <span>{error}</span>
@@ -118,7 +118,7 @@ export function UnsubscribePage({ onBackHome }: UnsubscribePageProps) {
               <div>
                 <label
                   htmlFor="unsubscribe-email"
-                  className="block text-xs font-medium tracking-[0.12em] text-[#CBB5A8] uppercase"
+                  className="block font-mono text-[11px] font-medium tracking-[0.14em] text-[#D7AD83] uppercase"
                 >
                   Email Address
                 </label>
@@ -128,23 +128,21 @@ export function UnsubscribePage({ onBackHome }: UnsubscribePageProps) {
                   placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#33211C] bg-[#0E0908] px-4 py-3 text-sm text-[#FFF8F2] placeholder:text-[#CBB5A8]/55 focus:border-[#FF551A] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[#35231D] bg-[#160D0A] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#D7AD83]/45 focus:border-[#F15A24] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-full bg-[#FFF8F2] py-2 pr-2.5 pl-5 text-xs font-semibold tracking-wide text-[#0E0908] transition-transform hover:scale-[1.01] disabled:opacity-60"
+                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-lg bg-[#F15A24] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#FFFFFF] transition-colors hover:bg-[#d84c1a] disabled:opacity-60"
               >
-                <span>{submitting ? 'UPDATING...' : 'UNSUBSCRIBE'}</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF551A] text-[#FFF8F2]">
-                  {submitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </span>
+                <span>{submitting ? 'Updating...' : 'Unsubscribe'}</span>
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                )}
               </button>
             </form>
           )}

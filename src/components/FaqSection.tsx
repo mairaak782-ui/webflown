@@ -1,38 +1,42 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { studioConfig } from '../config/studioConfig';
+import { ScrollReveal } from './ScrollReveal';
 import { scrollToSectionId, SectionStepControls } from './SectionNavButtons';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string>(studioConfig.faqs.items[0].id);
 
   return (
-    <section id="faqs" className="border-b border-[#33211C] bg-[#0E0908] py-20 lg:py-28">
+    <section
+      id="faqs"
+      className="border-b border-[#35231D]/15 bg-[#F5EFE7] py-20 text-[#160D0A] lg:py-28"
+    >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-[0.22em] text-[#FFA03A]">
+          <ScrollReveal direction="left" className="lg:col-span-5">
+            <p className="font-mono text-xs font-medium tracking-[0.22em] text-[#F15A24] uppercase">
               {studioConfig.faqs.sectionLabel}
             </p>
-            <h2 className="mt-4 font-editorial text-3xl font-medium leading-[1.12] text-[#FFF8F2] sm:text-4xl lg:text-[2.85rem]">
+            <h2 className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-[#160D0A] sm:text-4xl lg:text-[2.75rem]">
               {studioConfig.faqs.heading}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#CBB5A8]">
+            <p className="mt-5 text-base leading-relaxed text-[#35231D]">
               {studioConfig.faqs.subheading}
             </p>
 
-            <div className="mt-8 border-t border-[#33211C] pt-6">
-              <p className="text-xs font-medium tracking-[0.14em] text-[#CBB5A8] uppercase">
-                Quick Internal Navigation
+            <div className="mt-8 border-t border-[#35231D]/15 pt-6">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#35231D] uppercase">
+                Jump To Section
               </p>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold tracking-[0.12em] uppercase">
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold tracking-[0.1em] uppercase">
                 <a
                   href="#services"
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSectionId('services');
                   }}
-                  className="text-[#FFA03A] transition-colors hover:text-[#FFF8F2]"
+                  className="text-[#F15A24] transition-colors hover:text-[#160D0A]"
                 >
                   Services
                 </a>
@@ -42,19 +46,19 @@ export function FaqSection() {
                     e.preventDefault();
                     scrollToSectionId('portfolio');
                   }}
-                  className="text-[#CBB5A8] transition-colors hover:text-[#FFF8F2]"
+                  className="text-[#35231D] transition-colors hover:text-[#F15A24]"
                 >
-                  Client Work
+                  Selected Work
                 </a>
                 <a
-                  href="#blog"
+                  href="#process"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSectionId('blog');
+                    scrollToSectionId('process');
                   }}
-                  className="text-[#CBB5A8] transition-colors hover:text-[#FFF8F2]"
+                  className="text-[#35231D] transition-colors hover:text-[#F15A24]"
                 >
-                  SEO Guides
+                  Process
                 </a>
                 <a
                   href="#contact"
@@ -62,24 +66,24 @@ export function FaqSection() {
                     e.preventDefault();
                     scrollToSectionId('contact');
                   }}
-                  className="text-[#FF551A] transition-colors hover:text-[#FFF8F2]"
+                  className="text-[#160D0A] underline decoration-[#F15A24] underline-offset-4 transition-colors hover:text-[#F15A24]"
                 >
                   Start Inquiry
                 </a>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="space-y-3.5 lg:col-span-7">
+          <ScrollReveal direction="up" delay={70} className="space-y-3 lg:col-span-7">
             {studioConfig.faqs.items.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
                   key={item.id}
-                  className={`rounded-2xl border transition-colors ${
+                  className={`rounded-xl border transition-colors ${
                     isOpen
-                      ? 'border-[#FF551A]/70 bg-[#18100E]'
-                      : 'border-[#33211C] bg-[#18100E]/65 hover:border-[#FFA03A]/50'
+                      ? 'border-[#F15A24] bg-[#FFFFFF]'
+                      : 'border-[#35231D]/15 bg-[#FFFFFF]/65 hover:border-[#F15A24]/50'
                   }`}
                 >
                   <button
@@ -88,11 +92,11 @@ export function FaqSection() {
                     onClick={() => setOpenId(isOpen ? '' : item.id)}
                     className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
                   >
-                    <span className="font-editorial text-xl font-medium text-[#FFF8F2] sm:text-2xl">
+                    <span className="font-display text-base font-bold text-[#160D0A] sm:text-lg">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#FFA03A] transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 text-[#F15A24] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -100,8 +104,8 @@ export function FaqSection() {
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-[#33211C] px-6 pt-4 pb-6">
-                      <p className="text-sm leading-relaxed text-[#CBB5A8] sm:text-base">
+                    <div className="accordion-fade-in border-t border-[#35231D]/12 px-6 pt-4 pb-6">
+                      <p className="text-sm leading-relaxed text-[#35231D] sm:text-base">
                         {item.answer}
                       </p>
 
@@ -112,7 +116,7 @@ export function FaqSection() {
                             e.preventDefault();
                             scrollToSectionId(item.relatedLink!.sectionId);
                           }}
-                          className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-[#FFA03A] uppercase transition-colors hover:text-[#FFF8F2]"
+                          className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] text-[#F15A24] uppercase transition-colors hover:text-[#160D0A]"
                         >
                           <span>{item.relatedLink.label}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -123,7 +127,7 @@ export function FaqSection() {
                 </div>
               );
             })}
-          </div>
+          </ScrollReveal>
         </div>
 
         <SectionStepControls
@@ -131,6 +135,7 @@ export function FaqSection() {
           prevLabel="Blog"
           nextId="contact"
           nextLabel="Contact"
+          tone="light"
         />
       </div>
     </section>

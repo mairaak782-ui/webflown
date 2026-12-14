@@ -10,9 +10,8 @@ interface StudioLogoProps {
 
 /**
  * Webflown Brand Logo
- * Displays the official Webflown ribbon mark (/assets/aistudio/image_bf74ee9b.png)
- * cleanly in compact navbar lockups (icon + crisp two-tone Webflown wordmark)
- * or full square emblem showcase mode.
+ * Renders the Webflown ribbon mark cleanly in compact navbar/footer lockups
+ * or full square studio emblem mode.
  */
 export function StudioLogo({
   size = 38,
@@ -26,7 +25,7 @@ export function StudioLogo({
   if (variant === 'full') {
     return (
       <div
-        className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#33211C] bg-[#111111]"
+        className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#35231D] bg-[#160D0A]"
         style={{ width: size, height: size }}
       >
         {!imgFailed ? (
@@ -34,7 +33,7 @@ export function StudioLogo({
             <source srcSet={studioConfig.brand.logoWebp} type="image/webp" />
             <img
               src={studioConfig.brand.logoImage}
-              alt="Webflown logo"
+              alt="Webflown studio mark"
               width={size}
               height={size}
               decoding="async"
@@ -44,8 +43,8 @@ export function StudioLogo({
             />
           </picture>
         ) : (
-          <span className="font-sans text-sm font-bold tracking-tight text-[#FFF8F2]">
-            Web<span className="text-[#FF551A]">flown</span>
+          <span className="font-display text-sm font-bold tracking-tight text-[#FFFFFF]">
+            Web<span className="text-[#F15A24]">flown</span>
           </span>
         )}
       </div>
@@ -54,9 +53,8 @@ export function StudioLogo({
 
   return (
     <span className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap">
-      {/* Compact Ribbon Emblem Cropped Cleanly from Official Logo */}
       <span
-        className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#FFF8F2]/15 bg-[#121212]"
+        className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#35231D] bg-[#160D0A]"
         style={{ width: size, height: size }}
       >
         {!imgFailed ? (
@@ -64,7 +62,7 @@ export function StudioLogo({
             <source srcSet={studioConfig.brand.logoSmallWebp} type="image/webp" />
             <img
               src={studioConfig.brand.logoImage}
-              alt={showWordmark ? '' : 'Webflown logo'}
+              alt={showWordmark ? '' : 'Webflown studio mark'}
               aria-hidden={showWordmark ? true : undefined}
               width={size}
               height={size}
@@ -75,7 +73,7 @@ export function StudioLogo({
             />
           </picture>
         ) : (
-          <span className="font-sans text-base font-extrabold text-[#FF551A]">W</span>
+          <span className="font-display text-base font-bold text-[#F15A24]">W</span>
         )}
       </span>
 
@@ -83,12 +81,12 @@ export function StudioLogo({
         <span
           className={
             wordmarkClassName ||
-            `font-sans text-lg font-bold tracking-tight sm:text-xl ${
-              isLight ? 'text-[#0E0908]' : 'text-[#FFF8F2]'
+            `font-display text-lg font-bold tracking-tight sm:text-xl ${
+              isLight ? 'text-[#160D0A]' : 'text-[#FFFFFF]'
             }`
           }
         >
-          Web<span className="text-[#FF551A]">flown</span>
+          Web<span className="text-[#F15A24]">flown</span>
         </span>
       )}
     </span>

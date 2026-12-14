@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { studioConfig } from '../config/studioConfig';
+import { ScrollReveal } from './ScrollReveal';
 import { SectionStepControls } from './SectionNavButtons';
 
 interface ProjectInquiryFormProps {
@@ -22,9 +23,13 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [businessName, setBusinessName] = useState('');
-  const [whatsapp, setWhatsapp] = useState('');
+  const [country, setCountry] = useState<string>(studioConfig.contact.countries[0]);
   const [websiteType, setWebsiteType] = useState<string>(
     presetWebsiteType || studioConfig.contact.websiteTypes[0],
+  );
+  const [currency, setCurrency] = useState<'PKR' | 'USD'>('USD');
+  const [estimatedBudget, setEstimatedBudget] = useState<string>(
+    studioConfig.contact.budgetPresets.USD[0],
   );
   const [projectDescription, setProjectDescription] = useState('');
   const [consentRequired, setConsentRequired] = useState(false);
@@ -46,6 +51,20 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
       setSubmittedRecord(null);
     }
   }, [presetWebsiteType]);
+
+  const handleCountryChange = (nextCountry: string) => {
+    setErrorMessage(null);
+    setCountry(nextCountry);
+    const nextCurrency: 'PKR' | 'USD' = nextCountry === 'Pakistan' ? 'PKR' : 'USD';
+    setCurrency(nextCurrency);
+    setEstimatedBudget(studioConfig.contact.budgetPresets[nextCurrency][0]);
+  };
+
+  const handleCurrencyChange = (nextCurrency: 'PKR' | 'USD') => {
+    setErrorMessage(null);
+    setCurrency(nextCurrency);
+    setEstimatedBudget(studioConfig.contact.budgetPresets[nextCurrency][0]);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,8 +97,10 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
           fullName: fullName.trim(),
           email: email.trim(),
           businessName: businessName.trim(),
-          whatsapp: whatsapp.trim(),
+          country,
           websiteType,
+          currency,
+          estimatedBudget,
           projectDescription: projectDescription.trim(),
           consentRequired,
           website_trap: websiteTrap,
@@ -97,7 +118,7 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
       if (!response.ok || !data.success) {
         setErrorMessage(
           data.error ||
-            'Unable to submit your inquiry right now. Please try emailing or messaging on WhatsApp directly.',
+            'Unable to submit your inquiry right now. Please email or message on WhatsApp directly.',
         );
         return;
       }
@@ -120,7 +141,6 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
     setFullName('');
     setEmail('');
     setBusinessName('');
-    setWhatsapp('');
     setProjectDescription('');
     setConsentRequired(false);
     setErrorMessage(null);
@@ -128,65 +148,68 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
   };
 
   const inputClass =
-    'mt-2 w-full rounded-xl border border-[#33211C] bg-[#0E0908] px-4 py-3 text-sm text-[#FFF8F2] placeholder:text-[#CBB5A8]/55 transition-colors focus:border-[#FF551A] focus:outline-none';
-  const labelClass = 'block text-xs font-medium tracking-[0.12em] text-[#CBB5A8] uppercase';
+    'mt-2 w-full rounded-lg border border-[#35231D] bg-[#160D0A] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#D7AD83]/45 transition-colors focus:border-[#F15A24] focus:outline-none';
+  const labelClass = 'block font-mono text-[11px] font-medium tracking-[0.14em] text-[#D7AD83] uppercase';
 
   return (
-    <section id="contact" className="border-b border-[#33211C] bg-[#18100E] py-20 lg:py-28">
+    <section
+      id="contact"
+      className="border-b border-[#35231D] bg-[#160D0A] py-20 text-[#F5EFE7] lg:py-28"
+    >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column */}
-          <div className="flex flex-col justify-between lg:col-span-5">
+          <ScrollReveal direction="left" className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="text-xs font-medium tracking-[0.22em] text-[#FFA03A]">
+              <p className="font-mono text-xs font-medium tracking-[0.22em] text-[#F15A24] uppercase">
                 {studioConfig.contact.sectionLabel}
               </p>
 
-              <h2 className="mt-4 font-editorial text-3xl font-medium leading-[1.12] text-[#FFF8F2] sm:text-4xl lg:text-[3rem]">
+              <h2 className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-[#FFFFFF] sm:text-4xl lg:text-[2.85rem]">
                 {studioConfig.contact.heading}
               </h2>
 
-              <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-[#CBB5A8]">
+              <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-[#D7AD83]">
                 {studioConfig.contact.text}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => nameInputRef.current?.focus()}
-                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-full bg-[#FFF8F2] py-2 pr-2 pl-5 text-xs font-semibold tracking-wide text-[#0E0908] transition-transform duration-200 hover:scale-[1.02]"
+                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-lg bg-[#F15A24] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#FFFFFF] transition-colors hover:bg-[#d84c1a]"
                 >
                   <span>{studioConfig.contact.primaryCta}</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF551A] text-[#FFF8F2]">
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <a
                   href={studioConfig.brand.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#33211C] bg-[#0E0908] px-5 py-3 text-xs font-semibold tracking-wide text-[#FFF8F2] transition-colors hover:border-[#FF551A] hover:text-[#FFA03A]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#35231D] bg-[#24130F] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#F5EFE7] transition-colors hover:border-[#F15A24]"
                 >
-                  WhatsApp Direct
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span>{studioConfig.contact.whatsappCta}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#F15A24]" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="mt-10 space-y-3.5 border-t border-[#33211C] pt-8">
-              <p className="text-xs font-medium tracking-[0.16em] text-[#FFA03A]">
-                DIRECT CHANNELS
+            <div className="mt-10 space-y-3 border-t border-[#35231D] pt-8">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#F15A24] uppercase">
+                Direct Contact
               </p>
 
               <a
                 href={`mailto:${studioConfig.brand.email}`}
-                className="flex items-center gap-3.5 rounded-2xl border border-[#33211C] bg-[#0E0908] p-4 transition-colors hover:border-[#FF551A]/65"
+                className="flex items-center gap-3.5 rounded-xl border border-[#35231D] bg-[#24130F] p-4 transition-colors hover:border-[#F15A24]/70"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#FFA03A]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#F15A24]" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-[11px] tracking-[0.12em] text-[#CBB5A8] uppercase">Email</p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-[#FFF8F2]">
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-[#D7AD83] uppercase">
+                    Email
+                  </p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-[#FFFFFF]">
                     {studioConfig.brand.email}
                   </p>
                 </div>
@@ -196,12 +219,14 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                 href={studioConfig.brand.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3.5 rounded-2xl border border-[#33211C] bg-[#0E0908] p-4 transition-colors hover:border-[#FF551A]/65"
+                className="flex items-center gap-3.5 rounded-xl border border-[#35231D] bg-[#24130F] p-4 transition-colors hover:border-[#F15A24]/70"
               >
-                <MessageSquare className="h-4 w-4 shrink-0 text-[#FFA03A]" aria-hidden="true" />
+                <MessageSquare className="h-4 w-4 shrink-0 text-[#F15A24]" aria-hidden="true" />
                 <div>
-                  <p className="text-[11px] tracking-[0.12em] text-[#CBB5A8] uppercase">WhatsApp</p>
-                  <p className="mt-0.5 font-mono text-sm font-medium text-[#FFF8F2]">
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-[#D7AD83] uppercase">
+                    WhatsApp
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-medium text-[#FFFFFF]">
                     {studioConfig.brand.whatsappDisplay}
                   </p>
                 </div>
@@ -212,58 +237,63 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                   href={studioConfig.brand.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl border border-[#33211C] bg-[#0E0908] p-4 transition-colors hover:border-[#FF551A]/65"
+                  className="flex items-center gap-3.5 rounded-xl border border-[#35231D] bg-[#24130F] p-4 transition-colors hover:border-[#F15A24]/70"
                 >
-                  <Linkedin className="h-4 w-4 shrink-0 text-[#FFA03A]" aria-hidden="true" />
+                  <Linkedin className="h-4 w-4 shrink-0 text-[#F15A24]" aria-hidden="true" />
                   <div>
-                    <p className="text-[11px] tracking-[0.12em] text-[#CBB5A8] uppercase">
+                    <p className="font-mono text-[11px] tracking-[0.12em] text-[#D7AD83] uppercase">
                       LinkedIn
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-[#FFF8F2]">
-                      Connect with Maira Jabeen
+                    <p className="mt-0.5 text-sm font-medium text-[#FFFFFF]">
+                      Maira Jabeen · Webflown
                     </p>
                   </div>
                 </a>
               )}
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Validated Inquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#33211C] bg-[#0E0908] p-6 sm:p-8 lg:p-10">
+          <ScrollReveal direction="right" delay={75} className="lg:col-span-7">
+            <div className="rounded-2xl border border-[#35231D] bg-[#24130F] p-6 sm:p-8 lg:p-10">
               {submittedRecord ? (
                 <div role="status" aria-live="polite" className="py-8">
-                  <CheckCircle2 className="h-10 w-10 text-[#FFA03A]" aria-hidden="true" />
-                  <h3 className="mt-6 font-editorial text-3xl font-medium text-[#FFF8F2]">
-                    Thank you for reaching out.
+                  <CheckCircle2 className="h-10 w-10 text-[#F15A24]" aria-hidden="true" />
+                  <h3 className="mt-6 font-display text-3xl font-bold text-[#FFFFFF]">
+                    Inquiry received.
                   </h3>
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-[#CBB5A8]">
-                    Your project details have been received by {studioConfig.brand.businessName}.{' '}
-                    {studioConfig.brand.founderName} will review your inquiry and respond personally
-                    via email or WhatsApp.
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-[#D7AD83]">
+                    Thank you for reaching out to {studioConfig.brand.businessName}.{' '}
+                    {studioConfig.brand.founderName} will review your project brief and reply
+                    directly via email or WhatsApp.
                   </p>
 
-                  <div className="mt-8 rounded-xl border border-[#33211C] bg-[#18100E] p-5 text-xs text-[#CBB5A8]">
+                  <div className="mt-8 rounded-xl border border-[#35231D] bg-[#160D0A] p-5 text-xs text-[#D7AD83]">
                     <p>
                       Reference ID:{' '}
-                      <span className="font-mono text-[#FFF8F2]">{submittedRecord.inquiryId}</span>
+                      <span className="font-mono text-[#FFFFFF]">{submittedRecord.inquiryId}</span>
                     </p>
                     <p className="mt-1">
-                      Website Type: <span className="text-[#FFF8F2]">{websiteType}</span>
+                      Website Type: <span className="text-[#FFFFFF]">{websiteType}</span>
+                    </p>
+                    <p className="mt-1">
+                      Country &amp; Budget:{' '}
+                      <span className="text-[#FFFFFF]">
+                        {country} · {estimatedBudget}
+                      </span>
                     </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="mt-8 inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[#33211C] bg-[#18100E] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-[#FFF8F2] transition-colors hover:border-[#FF551A]"
+                    className="mt-8 inline-flex min-h-[44px] cursor-pointer items-center rounded-lg border border-[#35231D] bg-[#160D0A] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#FFFFFF] transition-colors hover:border-[#F15A24]"
                   >
-                    SEND ANOTHER MESSAGE
+                    Submit Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  {/* Honeypot field for spam bots */}
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="website_trap">Leave this field empty</label>
                     <input
@@ -277,29 +307,29 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                     />
                   </div>
 
-                  <div className="border-b border-[#33211C] pb-5">
-                    <p className="text-xs font-medium tracking-[0.18em] text-[#FFA03A]">
-                      PROJECT INQUIRY
+                  <div className="border-b border-[#35231D] pb-4">
+                    <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#F15A24] uppercase">
+                      Project Brief
                     </p>
-                    <p className="mt-1.5 text-sm text-[#CBB5A8]">
-                      Share a few details about what you&apos;d like to build.
+                    <p className="mt-1 text-sm text-[#D7AD83]">
+                      Share key details for a custom scope recommendation.
                     </p>
                   </div>
 
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="flex items-start gap-3 rounded-xl border border-red-400/40 bg-red-950/30 p-4 text-sm text-red-200"
+                      className="flex items-start gap-3 rounded-lg border border-red-400/40 bg-red-950/35 p-4 text-sm text-red-200"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
                       <span>{errorMessage}</span>
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="fullName" className={labelClass}>
-                        Full Name <span className="text-[#FF551A]">*</span>
+                        Full Name <span className="text-[#F15A24]">*</span>
                       </label>
                       <input
                         ref={nameInputRef}
@@ -318,7 +348,7 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
 
                     <div>
                       <label htmlFor="email" className={labelClass}>
-                        Email Address <span className="text-[#FF551A]">*</span>
+                        Email Address <span className="text-[#F15A24]">*</span>
                       </label>
                       <input
                         id="email"
@@ -335,10 +365,10 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="businessName" className={labelClass}>
-                        Business Name
+                        Business Name (Optional)
                       </label>
                       <input
                         id="businessName"
@@ -354,53 +384,95 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                     </div>
 
                     <div>
-                      <label htmlFor="whatsapp" className={labelClass}>
-                        Phone / WhatsApp (Optional)
+                      <label htmlFor="country" className={labelClass}>
+                        Country
                       </label>
-                      <input
-                        id="whatsapp"
-                        type="tel"
-                        placeholder="+92 3XX XXXXXXX"
-                        value={whatsapp}
+                      <select
+                        id="country"
+                        value={country}
+                        onChange={(e) => handleCountryChange(e.target.value)}
+                        className={inputClass}
+                      >
+                        {studioConfig.contact.countries.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="websiteType" className={labelClass}>
+                        Type of Website
+                      </label>
+                      <select
+                        id="websiteType"
+                        value={websiteType}
                         onChange={(e) => {
                           setErrorMessage(null);
-                          setWhatsapp(e.target.value);
+                          setWebsiteType(e.target.value);
                         }}
                         className={inputClass}
-                      />
+                      >
+                        {studioConfig.contact.websiteTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label htmlFor="estimatedBudget" className={labelClass}>
+                          Estimated Budget
+                        </label>
+                        <div className="inline-flex rounded border border-[#35231D] bg-[#160D0A] p-0.5 text-[10px] font-mono">
+                          {(['PKR', 'USD'] as const).map((curr) => (
+                            <button
+                              key={curr}
+                              type="button"
+                              onClick={() => handleCurrencyChange(curr)}
+                              className={`cursor-pointer rounded px-2 py-0.5 font-semibold transition-colors ${
+                                currency === curr
+                                  ? 'bg-[#F15A24] text-[#FFFFFF]'
+                                  : 'text-[#D7AD83] hover:text-[#FFFFFF]'
+                              }`}
+                            >
+                              {curr}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <select
+                        id="estimatedBudget"
+                        value={estimatedBudget}
+                        onChange={(e) => {
+                          setErrorMessage(null);
+                          setEstimatedBudget(e.target.value);
+                        }}
+                        className={inputClass}
+                      >
+                        {studioConfig.contact.budgetPresets[currency].map((range) => (
+                          <option key={range} value={range}>
+                            {range}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="websiteType" className={labelClass}>
-                      Type of Website
-                    </label>
-                    <select
-                      id="websiteType"
-                      value={websiteType}
-                      onChange={(e) => {
-                        setErrorMessage(null);
-                        setWebsiteType(e.target.value);
-                      }}
-                      className={inputClass}
-                    >
-                      {studioConfig.contact.websiteTypes.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
                     <label htmlFor="projectDescription" className={labelClass}>
-                      Project Details <span className="text-[#FF551A]">*</span>
+                      Project Details <span className="text-[#F15A24]">*</span>
                     </label>
                     <textarea
                       id="projectDescription"
-                      rows={5}
+                      rows={4}
                       required
-                      placeholder="Tell me about your business, goals, and what you need for your website..."
+                      placeholder="Tell me about your business, key pages or goals, and any timeline expectations..."
                       value={projectDescription}
                       onChange={(e) => {
                         setErrorMessage(null);
@@ -410,7 +482,7 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                     />
                   </div>
 
-                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#33211C] bg-[#18100E]/75 p-4 text-sm text-[#CBB5A8]">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[#35231D] bg-[#160D0A]/75 p-4 text-sm text-[#D7AD83]">
                     <input
                       type="checkbox"
                       checked={consentRequired}
@@ -418,12 +490,12 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                         setErrorMessage(null);
                         setConsentRequired(e.target.checked);
                       }}
-                      className="mt-1 h-4 w-4 accent-[#FF551A]"
+                      className="mt-1 h-4 w-4 accent-[#F15A24]"
                       required
                     />
                     <span>
                       {studioConfig.contact.consentText}{' '}
-                      <span className="text-[#FF551A]">*</span>
+                      <span className="text-[#F15A24]">*</span>
                     </span>
                   </label>
 
@@ -431,22 +503,20 @@ export function ProjectInquiryForm({ presetWebsiteType }: ProjectInquiryFormProp
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#FFF8F2] py-2 pr-2.5 pl-6 text-xs font-semibold tracking-wide text-[#0E0908] transition-transform duration-200 hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#F15A24] px-6 py-3 text-sm font-semibold tracking-wide text-[#FFFFFF] transition-colors hover:bg-[#d84c1a] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
-                      <span>{isSubmitting ? 'SENDING INQUIRY...' : 'SEND PROJECT INQUIRY'}</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF551A] text-[#FFF8F2]">
-                        {isSubmitting ? (
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                        ) : (
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </span>
+                      <span>{isSubmitting ? 'Sending Inquiry...' : 'Send Project Inquiry'}</span>
+                      {isSubmitting ? (
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      )}
                     </button>
                   </div>
                 </form>
               )}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         <SectionStepControls

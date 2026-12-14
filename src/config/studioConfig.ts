@@ -1,7 +1,7 @@
 /**
  * CENTRALIZED STUDIO CONFIGURATION — WEBFLOWN
- * Edit brand details, colors, services, skills, portfolio projects,
- * showcase carousel slides, blog articles, FAQs, or contact channels here.
+ * Update founder details, services, real client projects, concept placeholders,
+ * testimonials, editorial articles, FAQs, and contact channels here.
  */
 import carouselArchImg from '../assets/images/carousel_architecture_web_1797094574792.webp';
 import carouselEcomImg from '../assets/images/carousel_ecommerce_editorial_web_1797094572166.webp';
@@ -19,14 +19,19 @@ export interface ServiceItem {
 export interface PortfolioProject {
   id: string;
   featured: boolean;
+  isPlaceholder?: boolean;
   projectName: string;
   projectCategory: string;
   liveWebsiteUrl: string;
   description: string;
-  storyHeadline: string;
-  storyParagraphs: string[];
-  clientImpactHighlights: string[];
-  deliverables: string[];
+  servicesDelivered: string[];
+  technologiesUsed: string[];
+  caseStudy: {
+    overview: string;
+    challenge: string;
+    approach: string;
+    outcomeNotes: string[];
+  };
   previewImage: string;
   previewWebp?: string;
   previewImageAlt: string;
@@ -35,7 +40,8 @@ export interface PortfolioProject {
 
 export interface ShowcaseSlide {
   id: string;
-  badge: string;
+  statusLabel: string;
+  isPlaceholder: boolean;
   title: string;
   category: string;
   description: string;
@@ -50,8 +56,8 @@ export interface BlogArticle {
   id: string;
   slug: string;
   category: string;
+  statusTag: string;
   readTime: string;
-  publishedDate: string;
   title: string;
   excerpt: string;
   sections: {
@@ -74,6 +80,13 @@ export interface FaqItem {
   };
 }
 
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  clientName: string;
+  roleOrCompany: string;
+}
+
 export interface SectionOrderItem {
   id: string;
   label: string;
@@ -87,11 +100,14 @@ export const studioConfig = {
     logoWebp: '/assets/aistudio/image_bf74ee9b.webp',
     logoSmallWebp: '/assets/aistudio/image_bf74ee9b_sm.webp',
     founderName: 'Maira',
-    professionalTitle: 'Founder & Web Developer',
-    tagline: 'Thoughtful Websites. Stronger Digital Presence.',
-    location: 'Pakistan',
+    professionalTitle: 'Independent Web Designer & Developer',
+    tagline: 'Digital Experiences. Designed to Make an Impact.',
+    footerTagline: 'Thoughtfully designed. Purposefully developed.',
+    coreMessage:
+      'I design and develop thoughtful, modern websites that help businesses establish credibility, attract customers and grow their digital presence.',
+    location: 'Pakistan · Working with Local & International Clients',
     email: 'mairaak782@gmail.com',
-    whatsappDisplay: '03303093773',
+    whatsappDisplay: '+92 330 3093773',
     whatsappUrl: 'https://wa.me/923303093773',
     socials: {
       linkedin: 'https://www.linkedin.com/in/maira-jabeen-90b785301',
@@ -102,19 +118,19 @@ export const studioConfig = {
   },
 
   colors: {
-    espresso: '#0E0908',
-    umber: '#18100E',
-    tangerine: '#FF551A',
-    amber: '#FFA03A',
-    ivory: '#FFF8F2',
-    sand: '#CBB5A8',
-    border: '#33211C',
+    espresso: '#160D0A',
+    umber: '#24130F',
+    ivory: '#F5EFE7',
+    pureWhite: '#FFFFFF',
+    burntOrange: '#F15A24',
+    champagne: '#D7AD83',
+    mutedBrown: '#35231D',
   },
 
   seo: {
-    title: 'Webflown | Custom Business Websites, SEO & Web Design',
+    title: 'Webflown | Independent Web Design & Development Studio',
     description:
-      'Webflown builds conversion-focused business websites, landing pages, and portfolios with clean SEO architecture for local and international clients.',
+      'Webflown is an independent web design and development studio founded by Maira, crafting thoughtful, responsive websites for Pakistani and international clients.',
   },
 
   navigation: [
@@ -128,456 +144,655 @@ export const studioConfig = {
 
   sectionOrder: [
     { id: 'home', label: 'Home' },
+    { id: 'intro', label: 'Philosophy' },
+    { id: 'portfolio', label: 'Portfolio' },
     { id: 'about', label: 'About' },
     { id: 'services', label: 'Services' },
-    { id: 'portfolio', label: 'Portfolio' },
-    { id: 'skills', label: 'Skills' },
+    { id: 'ai-craft', label: 'AI Craft' },
     { id: 'why-webflown', label: 'Why Webflown' },
     { id: 'process', label: 'Process' },
+    { id: 'testimonials', label: 'Testimonials' },
     { id: 'blog', label: 'Blog' },
     { id: 'faqs', label: 'FAQs' },
     { id: 'contact', label: 'Contact' },
   ] as SectionOrderItem[],
 
   hero: {
-    introduction: 'Independent Web Designer & Developer',
-    headline: 'Your Vision Deserves a Website That Stands Out.',
+    eyebrow: 'Independent Web Design & Development Studio',
+    headline: 'Digital Experiences That Make Businesses Stand Out.',
+    editorialEmphasis: 'Designed to Impress. Built to Convert.',
     supportingText:
-      'I design and develop thoughtful, modern, and high-performing websites that help businesses build credibility, attract local and international customers, and grow their digital presence.',
+      'I design and develop modern, responsive websites that help businesses build credibility, connect with customers and grow online.',
     primaryCta: 'Start Your Project',
     secondaryCta: 'Explore My Work',
-    availability: 'Available for New Projects',
+    founderCard: {
+      heading: 'Thoughtful Websites. Stronger Digital Presence.',
+      copy: 'I create strategic, visually refined digital experiences that combine thoughtful design, functional development and a clear focus on business goals.',
+      founderLabel: 'Founder',
+      name: 'Maira',
+      role: 'Independent Web Designer & Developer',
+    },
     portraitImage: heroPortraitImg,
     portraitAlt:
-      'Dramatic editorial silhouette portrait of a modest founder wearing a black hijab and black niqab against a glowing burnt-orange and amber studio backdrop',
+      'Editorial silhouette portrait of Webflown founder wearing a black hijab and niqab illuminated by warm burnt-orange studio light',
   },
 
-  about: {
-    sectionLabel: 'ABOUT WEBFLOWN',
-    heading: 'The Person Behind the Pixels.',
-    paragraphs: [
-      "Hello, I'm Maira.",
-      "I believe a website should do more than simply look beautiful. It should communicate your brand's value, create a memorable experience, and turn visitors into potential customers.",
-      'At Webflown, I work on creating modern digital experiences that combine thoughtful design, clean functionality, search engine readiness, and a user-focused approach.',
-      'My goal is simple: to help businesses establish a stronger and more professional online presence that attracts both local and international clients.',
-    ],
-    founder: {
-      name: 'Maira',
-      role: 'Founder & Web Developer',
-      location: 'Pakistan · Serving Clients Worldwide',
-      // Replace with a personal photograph path if desired; displays official Webflown emblem when null.
-      personalPhotoUrl: null as string | null,
-      personalPhotoAlt: 'Maira — Founder & Web Developer at Webflown',
-    },
-  },
-
-  services: {
-    sectionLabel: 'SERVICES',
+  intro: {
+    sectionLabel: 'PHILOSOPHY',
     heading: 'Crafted Digital Solutions for Growing Brands.',
-    introduction:
-      'Thoughtful design, SEO-friendly structure, and purposeful development tailored around how your business communicates and converts.',
-    items: [
+    supportingText:
+      'Thoughtful design, SEO-friendly structure and purposeful development tailored around how your business communicates and converts.',
+    pillars: [
       {
-        id: 'business-website',
         number: '01',
-        title: 'Business Website Development',
-        inquiryPresetType: 'Business Website',
-        description:
-          'Professional websites that establish credibility, rank cleanly on search engines, and help businesses attract customers.',
+        title: 'Credibility From the First Screen',
+        body: 'Clear hierarchy, refined typography, and calm visual pacing help prospective customers trust what your business offers before they scroll.',
       },
       {
-        id: 'landing-page',
         number: '02',
-        title: 'Landing Page Design',
-        inquiryPresetType: 'Landing Page',
-        description:
-          'Conversion-focused landing pages designed to communicate offers clearly and encourage immediate client action.',
+        title: 'Engineered Around Real Conversion Paths',
+        body: 'From service discovery to direct WhatsApp and inquiry submission, every page guides visitors naturally without clutter or friction.',
       },
-      {
-        id: 'portfolio-website',
-        number: '03',
-        title: 'Portfolio Website Development',
-        inquiryPresetType: 'Portfolio Website',
-        description:
-          'Personal and studio portfolios that showcase skills, live case studies, and a distinctive professional identity.',
-      },
-      {
-        id: 'website-redesign',
-        number: '04',
-        title: 'Website Redesign',
-        inquiryPresetType: 'Website Redesign',
-        description:
-          'Transform outdated websites into modern, fast, responsive, and user-friendly experiences.',
-      },
-    ] as ServiceItem[],
+    ],
   },
 
   portfolio: {
-    sectionLabel: 'CLIENT SUCCESS & SELECTED WORK',
-    heading: 'Successful & Satisfied Client Websites.',
-    ctaLabel: 'View Live Website',
-    carouselHeading: 'Website Design Showcase Carousel',
+    sectionLabel: 'PORTFOLIO',
+    heading: 'Selected Work. Thoughtful Execution.',
+    supportingText: 'Digital experiences designed with purpose, creativity and attention to detail.',
+    liveCtaLabel: 'View Live Website',
+    caseStudyCtaLabel: 'View Case Study',
+    carouselHeading: 'Layout & Concept Explorations',
     carouselSubheading:
-      'Explore live client delivery alongside curated website interface concepts crafted across industries.',
+      'Alongside verified client launches, explore clearly labeled interface concepts prepared to demonstrate visual versatility.',
     projects: [
       {
         id: 'decent-disposal',
         featured: true,
+        isPlaceholder: false,
         projectName: 'Decent Disposal',
-        projectCategory: 'Live Client Website · Commercial & Industrial Services',
+        projectCategory: 'Commercial & Industrial Services · Live Client Project',
         liveWebsiteUrl: 'https://decentdisposal.pk',
         description:
-          'A complete business platform built for commercial scrap buying and selling, office renovation, and heavy lifting & shifting operations.',
-        storyHeadline:
-          'From Local Operations to Expanding Inquiries & International Client Reach',
-        storyParagraphs: [
-          'Decent Disposal needed a commanding digital presence capable of presenting multiple high-trust industrial services—including heavy machinery lifting and shifting, office relocation, corporate renovation, and commercial scrap trading—under one clear roof.',
-          'Webflown structured their website with crisp service navigation, bilingual English and Urdu accessibility, clear process pages, and immediate WhatsApp conversion pathways so corporate decision-makers could verify capabilities and request quotes effortlessly.',
-          'With stronger online credibility, structured service presentation, and search-ready pages, the business expanded its reach, earned consistent client trust, and began attracting larger corporate contracts and international inquiries.',
+          'A multi-service business website designed to present commercial scrap trading, office renovation, and heavy lifting & shifting capabilities with clear navigation and direct inquiry paths.',
+        servicesDelivered: [
+          'Website Architecture & UI Design',
+          'Bilingual Navigation (EN / اردو)',
+          'Service Showcase Pages',
+          'Direct WhatsApp & Quote Flow',
         ],
-        clientImpactHighlights: [
-          'Stronger brand trust for corporate & international visitors',
-          'Seamless bilingual navigation (EN / اردو) with clear service pages',
-          'Direct WhatsApp & quote pathways driving qualified business inquiries',
+        technologiesUsed: [
+          'Responsive Frontend UI',
+          'Semantic HTML & Clean SEO Markup',
+          'Mobile-First Asset Optimization',
         ],
-        deliverables: [
-          'Service-focused architecture',
-          'Bilingual EN / Urdu experience',
-          'Direct WhatsApp & inquiry flow',
-        ],
+        caseStudy: {
+          overview:
+            'Decent Disposal needed an authoritative digital home uniting commercial scrap buying/selling, industrial lifting and shifting, and corporate renovation services into one accessible experience.',
+          challenge:
+            'Industrial and B2B decision-makers evaluate capability and reliability quickly; presenting diverse heavy-equipment services without overwhelming visitors required careful information hierarchy.',
+          approach:
+            'Structured dedicated service sections, bilingual English and Urdu navigation support, scannable capability summaries, and immediate WhatsApp and contact pathways tailored for commercial inquiries.',
+          outcomeNotes: [
+            'Unified core service lines inside a single structured business website at decentdisposal.pk.',
+            'Built direct inquiry pathways so local and overseas visitors can verify services and reach out cleanly.',
+            'Delivered across desktop and mobile viewports with clean typography and straightforward navigation.',
+          ],
+        },
         previewImage: '/assets/aistudio/image_390f4878.png',
         previewWebp: '/assets/aistudio/image_390f4878.webp',
         previewImageAlt:
-          'Decent Disposal live website interface showing Lifting & Shifting Service, navigation bar, and direct WhatsApp call-to-action',
+          'Decent Disposal live website preview showing Lifting & Shifting Service headline, navigation menu, and WhatsApp action buttons',
         domainLabel: 'decentdisposal.pk',
       },
     ] as PortfolioProject[],
     showcaseCarousel: [
       {
         id: 'slide-decent-disposal',
-        badge: 'LIVE CLIENT WEBSITE',
-        title: 'Decent Disposal — Industrial & Commercial Services',
+        statusLabel: 'VERIFIED CLIENT PROJECT',
+        isPlaceholder: false,
+        title: 'Decent Disposal',
         category: 'Business Website · decentdisposal.pk',
         description:
-          'Production client website featuring lifting & shifting services, bilingual navigation, scrap rates, and instant WhatsApp quote requests.',
+          'Live commercial and industrial services website combining heavy lifting & shifting overview, bilingual navigation, and direct inquiry actions.',
         image: '/assets/aistudio/image_390f4878.png',
         imageWebp: '/assets/aistudio/image_390f4878.webp',
-        imageAlt: 'Decent Disposal live website screenshot',
-        presetService: 'Business Website',
+        imageAlt: 'Decent Disposal live website interface preview',
+        presetService: 'Business Website Development',
         liveUrl: 'https://decentdisposal.pk',
       },
       {
-        id: 'slide-architecture',
-        badge: 'SHOWCASE CONCEPT',
-        title: 'Atelier Stone & Form — Architecture & Interiors',
-        category: 'Portfolio Website · Editorial Dark Theme',
+        id: 'slide-concept-architecture',
+        statusLabel: 'DESIGN CONCEPT · PLACEHOLDER',
+        isPlaceholder: true,
+        title: 'Editorial Architecture Portfolio Concept',
+        category: 'Portfolio Concept · Not an Actual Client',
         description:
-          'Architectural portfolio layout built around atmospheric full-bleed project photography, refined serif hierarchy, and studio storytelling.',
+          'Conceptual dark-toned showcase template demonstrating editorial typography, full-bleed architectural framing, and quiet whitespace.',
         image: carouselArchImg,
-        imageAlt: 'Luxury architecture and interior design website UI showcase',
-        presetService: 'Portfolio Website',
-      },
-      {
-        id: 'slide-saas',
-        badge: 'SHOWCASE CONCEPT',
-        title: 'AetherFlow — SaaS & Analytics Landing Page',
-        category: 'Landing Page · Conversion Architecture',
-        description:
-          'High-contrast product landing experience highlighting interactive dashboard previews, crisp feature grids, and streamlined trial signups.',
-        image: carouselSaasImg,
-        imageAlt: 'Modern dark SaaS product landing page UI showcase',
-        presetService: 'Landing Page',
-      },
-      {
-        id: 'slide-ecommerce',
-        badge: 'SHOWCASE CONCEPT',
-        title: 'Aurélia Fragrances — Boutique Brand Storefront',
-        category: 'Website Redesign · Minimalist Editorial',
-        description:
-          'Clean luxury storefront concept balancing warm ivory whitespace, editorial product framing, and distraction-free browsing.',
-        image: carouselEcomImg,
-        imageAlt: 'Minimalist luxury fragrance e-commerce website UI showcase',
+        imageAlt: 'Editorial architecture website layout design concept',
         presetService: 'Website Redesign',
+      },
+      {
+        id: 'slide-concept-saas',
+        statusLabel: 'DESIGN CONCEPT · PLACEHOLDER',
+        isPlaceholder: true,
+        title: 'Product & SaaS Landing Concept',
+        category: 'Landing Page Concept · Not an Actual Client',
+        description:
+          'Conceptual SaaS conversion page illustrating focused above-the-fold messaging, structured feature highlights, and clean contrast.',
+        image: carouselSaasImg,
+        imageAlt: 'SaaS product landing page layout design concept',
+        presetService: 'Landing Page Design',
+      },
+      {
+        id: 'slide-concept-ecommerce',
+        statusLabel: 'DESIGN CONCEPT · PLACEHOLDER',
+        isPlaceholder: true,
+        title: 'Boutique Storefront Redesign Concept',
+        category: 'E-commerce Concept · Not an Actual Client',
+        description:
+          'Conceptual warm-ivory storefront layout balancing product storytelling, uncluttered catalog hierarchy, and attentive typography.',
+        image: carouselEcomImg,
+        imageAlt: 'Minimalist e-commerce storefront layout design concept',
+        presetService: 'E-commerce Website Design',
       },
     ] as ShowcaseSlide[],
   },
 
-  skills: {
-    sectionLabel: 'SKILLS & EXPERTISE',
-    heading: 'Design Craft Meets Modern Web Engineering.',
-    capabilities: [
+  about: {
+    sectionLabel: 'ABOUT',
+    heading: 'Independent by Design. Thoughtful by Nature.',
+    paragraphs: [
+      'Webflown is an independent web design and development studio founded by Maira.',
+      "I believe a website should do more than simply look attractive. It should communicate a brand's value, build confidence with visitors and support real business growth.",
+      'At Webflown, every project is approached with personal attention, careful structure and modern design standards, combining creative thinking with clean development.',
+    ],
+    philosophyTitle: 'Design Philosophy',
+    philosophyText:
+      'Every pixel earns its place by helping a visitor understand who you are, why your offer matters, and how easily they can start a conversation.',
+    principles: [
       {
-        title: 'Frontend Development',
-        detail: 'Clean, accessible interfaces built with modern component architecture.',
+        label: '01',
+        title: 'Clarity Over Clutter',
+        detail: 'Calm layouts and readable typography let your brand message speak with quiet authority.',
       },
       {
-        title: 'Backend Development',
-        detail: 'Structured server routes, form validation, and reliable data handling.',
+        label: '02',
+        title: 'Independent Accountability',
+        detail: 'You collaborate directly with the designer and developer crafting your site from concept to launch.',
       },
       {
-        title: 'Responsive Web Design',
-        detail: 'Seamless layouts refined for desktop, tablet, and mobile screens.',
-      },
-      {
-        title: 'Search Engine Optimization',
-        detail: 'Semantic markup, metadata structure, schema data, and search visibility foundations.',
-      },
-      {
-        title: 'Website Content Writing',
-        detail: 'Clear, conversion-oriented messaging aligned with your brand voice.',
-      },
-      {
-        title: 'UI/UX Design',
-        detail: 'Thoughtful visual hierarchy, intuitive navigation, and purposeful user flows.',
+        label: '03',
+        title: 'Built for Growth',
+        detail: 'Clean code, responsive behavior, and search-friendly foundations designed to serve both Pakistani and global audiences.',
       },
     ],
-    toolsHeading: 'Working Tools & Platform Stack',
-    tools: [
+    founder: {
+      name: 'Maira',
+      role: 'Founder · Independent Web Designer & Developer',
+      location: 'Pakistan · Remote Worldwide',
+      // Optional: replace null with a real portrait file path when available.
+      personalPhotoUrl: null as string | null,
+      personalPhotoAlt: 'Webflown Studio Emblem — Maira, Independent Web Designer & Developer',
+    },
+  },
+
+  services: {
+    sectionLabel: 'SERVICES',
+    heading: 'Focused Services Built Around Real Business Needs.',
+    introduction:
+      'From launching a new company presence to refining an established site, each engagement is tailored directly to your goals.',
+    items: [
       {
-        name: 'Google AI Studio',
-        role: 'AI-assisted prototyping & modern development workflows',
+        id: 'business-website-development',
+        number: '01',
+        title: 'Business Website Development',
+        inquiryPresetType: 'Business Website Development',
+        description:
+          'Custom multi-page websites structured to present your services clearly, build client trust, and support business inquiries locally and internationally.',
       },
       {
-        name: 'Vercel',
-        role: 'Production deployment, edge routing & custom domains',
+        id: 'landing-page-design',
+        number: '02',
+        title: 'Landing Page Design',
+        inquiryPresetType: 'Landing Page Design',
+        description:
+          'Focused single-page layouts crafted around a single offer, campaign, or launch with clear messaging and direct conversion flow.',
       },
       {
-        name: 'Google Search Console',
-        role: 'Indexing verification & search performance monitoring',
+        id: 'website-redesign',
+        number: '03',
+        title: 'Website Redesign',
+        inquiryPresetType: 'Website Redesign',
+        description:
+          'Upgrading outdated layouts into cohesive, responsive, modern web experiences while protecting your brand identity and content clarity.',
+      },
+      {
+        id: 'ecommerce-website-design',
+        number: '04',
+        title: 'E-commerce Website Design',
+        inquiryPresetType: 'E-commerce Website Design',
+        description:
+          'Clean, thoughtfully organized online storefronts designed to highlight products clearly and provide smooth browsing across devices.',
+      },
+      {
+        id: 'website-maintenance-support',
+        number: '05',
+        title: 'Website Maintenance & Support',
+        inquiryPresetType: 'Website Maintenance & Support',
+        description:
+          'Reliable post-launch updates, content revisions, visual refinements, and ongoing care so your website stays current and dependable.',
+      },
+      {
+        id: 'seo-friendly-structure',
+        number: '06',
+        title: 'SEO-Friendly Website Structure',
+        inquiryPresetType: 'SEO-Friendly Website Structure',
+        description:
+          'Semantic headings, clean metadata, internal linking, Schema.org data, and search console readiness built directly into the foundation.',
+      },
+    ] as ServiceItem[],
+  },
+
+  whyWorkWithMe: {
+    sectionLabel: 'WHY CHOOSE WEBFLOWN',
+    heading: 'Good Design Should Do More Than Look Good.',
+    subheading:
+      'Working with an independent studio means thoughtful craftsmanship paired with personal ownership at every step.',
+    benefits: [
+      {
+        number: '01',
+        title: 'Thoughtful Design',
+        description:
+          'Every layout, typographic pairing, and spacing decision is intentional—creating a polished impression rather than a template look.',
+      },
+      {
+        number: '02',
+        title: 'Built Around Your Business',
+        description:
+          'Structure, copy framing, and calls to action are shaped around how your specific customers evaluate trust and reach out.',
+      },
+      {
+        number: '03',
+        title: 'Responsive by Default',
+        description:
+          'Pages adapt gracefully across smartphones, tablets, and wide desktop screens with readable hierarchy and comfortable tap targets.',
+      },
+      {
+        number: '04',
+        title: 'Direct Communication',
+        description:
+          'Work one-on-one directly with Maira throughout discovery, design, build, and launch—without handoff layers or miscommunication.',
       },
     ],
   },
 
-  whyWorkWithMe: {
-    sectionLabel: 'WHY WORK WITH WEBFLOWN',
-    heading: 'More Than Just a Beautiful Website.',
-    benefits: [
+  aiCraft: {
+    sectionLabel: 'STUDIO EDGE · MODERN WORKFLOW',
+    heading: 'AI-Powered Website Design & Development',
+    subheading:
+      'Modern, responsive and professional websites for businesses, startups and entrepreneurs.',
+    advantageHeading: 'Your Competitive Advantage',
+    note: 'Visual layout direction previews demonstrating Webflown multi-device craft.',
+    showcases: [
+      {
+        id: 'showcase-saas-desktop',
+        eyebrow: '01 · Brand & Product Display',
+        title: 'Conversion-Focused Desktop Architecture',
+        image: carouselSaasImg,
+        imageAlt: 'High-contrast SaaS and digital brand landing page displayed on a studio monitor',
+        presetService: 'Business Website Development',
+        frameType: 'angled-desktop' as const,
+      },
+      {
+        id: 'showcase-editorial-responsive',
+        eyebrow: '02 · Multi-Screen Cohesion',
+        title: 'Desktop & Mobile Editorial Portfolio',
+        image: carouselEcomImg,
+        imageAlt: 'Responsive light editorial portfolio and storefront displayed across desktop and mobile devices',
+        presetService: 'Website Redesign',
+        frameType: 'layered-mobile' as const,
+      },
+      {
+        id: 'showcase-luxury-brand',
+        eyebrow: '03 · Atmospheric Craft',
+        title: 'Refined Hospitality & Studio Presence',
+        image: carouselArchImg,
+        imageAlt: 'Dark atmospheric brand website framed inside a sleek laptop and smartphone preview',
+        presetService: 'Landing Page Design',
+        frameType: 'dark-duo' as const,
+      },
+    ],
+    advantages: [
       {
         number: '01',
-        title: 'Design focused on your business goals.',
+        title: 'Custom-designed websites.',
+        detail: 'Purpose-built layouts shaped around your business identity instead of recycled templates.',
       },
       {
         number: '02',
-        title: 'Responsive experience across devices.',
+        title: 'AI-assisted development.',
+        detail: 'Modern accelerated engineering workflows paired with careful human design oversight.',
       },
       {
         number: '03',
-        title: 'Clean and functional development.',
+        title: 'Responsive layouts.',
+        detail: 'Fluid grids refined across widescreen desktops, laptops, tablets, and mobile phones.',
       },
       {
         number: '04',
-        title: 'User-friendly navigation.',
+        title: 'Modern UI/UX.',
+        detail: 'Clear typographic hierarchy, calm spacing, and intuitive customer inquiry pathways.',
       },
       {
         number: '05',
-        title: 'SEO-ready structure from day one.',
+        title: 'SEO-friendly structure.',
+        detail: 'Semantic HTML, structured metadata, internal linking, and search readiness from day one.',
       },
       {
         number: '06',
-        title: 'Direct, transparent communication.',
+        title: 'Professional deployment.',
+        detail: 'Production hosting configuration, speed optimization, custom domains, and clean handoff.',
       },
     ],
   },
 
   process: {
-    sectionLabel: 'WORK PROCESS',
-    heading: 'From Idea to Launch, With Clarity.',
+    sectionLabel: 'PROJECT PROCESS',
+    heading: 'From First Idea to Final Launch.',
+    subheading: 'A clear, steady workflow designed to keep feedback simple and progress transparent.',
     steps: [
       {
         number: '01',
-        title: 'Discovery',
-        description: 'Understanding your business, audience, and commercial goals.',
+        title: 'Discover',
+        description:
+          'Clarifying your business goals, target audience, required pages, and brand voice before any layout begins.',
       },
       {
         number: '02',
         title: 'Design',
-        description: 'Creating a cohesive visual direction, layout hierarchy, and user experience.',
+        description:
+          'Shaping visual direction, editorial typography, layout flow, and responsive structure tailored to your brand.',
       },
       {
         number: '03',
-        title: 'Development',
-        description: 'Turning the design into a fast, responsive, SEO-ready website.',
+        title: 'Develop',
+        description:
+          'Translating the approved design into clean, fast, responsive frontend and backend code with SEO-ready structure.',
       },
       {
         number: '04',
         title: 'Launch',
-        description: 'Testing, search console setup, final refinements, and deployment.',
+        description:
+          'Cross-device testing, metadata checks, search console readiness, and smooth live deployment.',
       },
     ],
   },
 
+  testimonials: {
+    sectionLabel: 'CLIENT WORDS',
+    heading: "Words From People I've Worked With.",
+    placeholderNotice:
+      'Verified client feedback is published here only with direct client permission. Real client quotes and project reviews will be added as additional engagements are approved for public display.',
+    items: [] as TestimonialItem[],
+  },
+
   blog: {
-    sectionLabel: 'INSIGHTS & SEO JOURNAL',
-    heading: 'Practical Guides for Growing Brands Online.',
+    sectionLabel: 'JOURNAL & INSIGHTS',
+    heading: 'Thoughts on the Digital World.',
     subheading:
-      'Actionable insights on business websites, search engine optimization, and turning visitors into real client inquiries.',
+      'Draft editorial notes exploring trust, design clarity, and practical website decisions for growing businesses.',
     articles: [
       {
-        id: 'international-client-credibility',
-        slug: 'website-credibility-international-clients',
-        category: 'Client Growth & Strategy',
+        id: 'why-small-businesses-need-website',
+        slug: 'why-small-businesses-need-a-professional-website',
+        category: 'Business Strategy',
+        statusTag: 'Draft Editorial Note',
         readTime: '4 min read',
-        publishedDate: '2026',
-        title: 'How a Thoughtful Business Website Attracts Corporate & International Clients',
+        title: 'Why Small Businesses Need a Professional Website',
         excerpt:
-          'Why clear service architecture, mobile polish, and instant inquiry pathways separate trusted businesses from generic templates—and how real platforms like Decent Disposal turn traffic into global opportunities.',
+          'Social profiles help people discover you briefly, yet an owned website gives serious buyers a focused place to verify credibility, review services, and inquire directly.',
         sections: [
           {
-            heading: 'First Impressions Decide Client Confidence',
-            body: 'When prospective buyers or international partners evaluate your company, your website is often their very first interaction with your brand. Slow pages, cluttered navigation, or vague descriptions silently push high-value leads toward competitors.',
+            heading: 'Ownership Beyond Social Feeds',
+            body: 'Social media algorithms decide when followers see your posts. A dedicated business website puts your full services, story, and contact pathways under one stable address you control completely.',
           },
           {
-            heading: 'Structuring Services for Immediate Clarity',
-            body: 'Just as we built for Decent Disposal, organizing complex services into dedicated sections with straightforward call-to-actions—like direct WhatsApp inquiry buttons and clean project forms—removes hesitation and helps serious clients act immediately.',
-          },
-          {
-            heading: 'Building for Worldwide Accessibility',
-            body: 'International clients expect responsive mobile performance, clean typography, fast loading times, and transparent communication channels. Investing in tailored development signals reliability before the first call even begins.',
+            heading: 'Making Evaluation Effortless for Local and Global Clients',
+            body: 'Whether someone is comparing vendors in Pakistan or looking across borders, visitors expect clear service explanations, accurate contact details, and a clean experience on mobile.',
           },
         ],
         relatedLinks: [
-          { label: 'Read Decent Disposal Client Story', sectionId: 'portfolio' },
-          { label: 'Explore Business Website Services', sectionId: 'services' },
+          { label: 'Explore Business Website Development', sectionId: 'services' },
+          { label: 'View Decent Disposal Project', sectionId: 'portfolio' },
+        ],
+      },
+      {
+        id: 'what-makes-website-look-trustworthy',
+        slug: 'what-makes-a-website-look-trustworthy',
+        category: 'Visual Credibility',
+        statusTag: 'Draft Editorial Note',
+        readTime: '4 min read',
+        title: 'What Makes a Website Look Trustworthy',
+        excerpt:
+          'Visitors form trust judgments in seconds through typography restraint, clear navigation, authentic information, and transparent ways to reach a real person.',
+        sections: [
+          {
+            heading: 'Calm Hierarchy & Honest Content',
+            body: 'Overcrowded layouts, generic stock clichés, and unverified claims weaken confidence immediately. Cohesive typography, balanced spacing, and accurate project information signal professionalism.',
+          },
+          {
+            heading: 'Frictionless Contact & Privacy Clarity',
+            body: 'Clear email and WhatsApp options alongside transparent consent practices show visitors there is an accountable business ready to respond.',
+          },
+        ],
+        relatedLinks: [
+          { label: 'Read About Webflown', sectionId: 'about' },
           { label: 'Start Your Project Inquiry', sectionId: 'contact' },
         ],
       },
       {
-        id: 'on-page-seo-foundations',
-        slug: 'on-page-seo-foundations-for-businesses',
-        category: 'Technical & On-Page SEO',
+        id: 'common-website-mistakes',
+        slug: 'common-mistakes-businesses-make-on-websites',
+        category: 'Conversion Clarity',
+        statusTag: 'Draft Editorial Note',
         readTime: '5 min read',
-        publishedDate: '2026',
-        title: 'On-Page SEO Foundations Every Business Website Needs From Day One',
+        title: 'Common Mistakes Businesses Make on Their Websites',
         excerpt:
-          'From semantic heading hierarchy and OpenGraph cards to Schema.org structured data and Google Search Console verification, here is what helps search engines index and rank your site properly.',
+          'Burying core services beneath vague headlines, neglecting mobile spacing, and leaving visitors without a clear next step quietly turn away qualified leads.',
         sections: [
           {
-            heading: 'Semantic HTML & Clean Heading Hierarchy',
-            body: 'Search engines rely on logical page structure—one descriptive H1 per page, clear H2 and H3 subheadings, descriptive image alt attributes, and meaningful internal links connecting your services, case studies, and FAQs.',
+            heading: 'Unclear Value Above the Fold',
+            body: 'If a visitor cannot tell what your company offers and who it helps within moments of landing, even strong visual styling loses its purpose.',
           },
           {
-            heading: 'Structured Data & Social Share Metadata',
-            body: 'Adding Schema.org JSON-LD (ProfessionalService, FAQPage, and Article schemas) alongside crisp OpenGraph and Twitter cards ensures your brand looks authoritative across Google snippets, LinkedIn, and WhatsApp link previews.',
-          },
-          {
-            heading: 'Verification Through Google Search Console',
-            body: 'Launching is only half the journey. Connecting your live domain to Google Search Console lets you submit sitemaps, monitor indexing coverage, and track real search queries bringing visitors to your business.',
+            heading: 'Inconsistent Mobile Experience',
+            body: 'Tiny text, cramped buttons, or broken layouts on smartphones frustrate prospects clicking through from search or LinkedIn.',
           },
         ],
         relatedLinks: [
-          { label: 'See Webflown SEO & Technical Stack', sectionId: 'skills' },
-          { label: 'Browse SEO & Project FAQs', sectionId: 'faqs' },
-          { label: 'Request an SEO-Ready Website', sectionId: 'contact' },
+          { label: 'Review Website Redesign', sectionId: 'services' },
+          { label: 'See Our 4-Step Process', sectionId: 'process' },
         ],
       },
       {
-        id: 'website-redesign-conversion-checklist',
-        slug: 'website-redesign-checklist-conversion',
-        category: 'UI/UX & Conversion',
+        id: 'good-design-improves-customer-trust',
+        slug: 'how-good-design-improves-customer-trust',
+        category: 'Brand Perception',
+        statusTag: 'Draft Editorial Note',
         readTime: '4 min read',
-        publishedDate: '2026',
-        title: 'Website Redesign Checklist: Turning Outdated Pages Into High-Converting Experiences',
+        title: 'How Good Design Improves Customer Trust',
         excerpt:
-          'Signs your existing website is costing you customers and the step-by-step approach Webflown uses to modernize visual design, speed, and lead capture.',
+          'Thoughtful visual craft does not exist to impress other designers—it reassures customers that your business cares just as deeply about the quality of its work.',
         sections: [
           {
-            heading: 'Eliminate Friction & Visual Clutter',
-            body: 'Outdated websites often bury key offers beneath stock clichés or confusing menus. A modern redesign strips away noise, sharpens your value proposition above the fold, and guides eyes naturally toward your core services.',
+            heading: 'Attention to Detail Reflects Service Quality',
+            body: 'When headings align cleanly, contrast is comfortable to read, and interactions behave smoothly, visitors naturally extend that same confidence to your core services.',
           },
           {
-            heading: 'Mobile-First Responsiveness & Smooth Motion',
-            body: 'Most outreach clicks via LinkedIn and WhatsApp open on mobile devices first. Lightweight, GPU-smooth layouts ensure every visitor experiences zero lag, legible text, and accessible tap targets.',
-          },
-          {
-            heading: 'Clear Paths to Start a Conversation',
-            body: 'Every section should connect logically through helpful internal links and Back/Forward navigation so visitors can explore your work at their own pace and reach your inquiry form whenever they are ready.',
+            heading: 'Guiding Attention Without Overwhelming',
+            body: 'Purposeful color contrast and quiet whitespace let important actions stand out calmly instead of competing for attention.',
           },
         ],
         relatedLinks: [
-          { label: 'View Website Redesign Service', sectionId: 'services' },
-          { label: 'Review Our 4-Step Work Process', sectionId: 'process' },
-          { label: 'Discuss Your Redesign', sectionId: 'contact' },
+          { label: 'Why Choose Webflown', sectionId: 'why-webflown' },
+          { label: 'Browse FAQs', sectionId: 'faqs' },
+        ],
+      },
+      {
+        id: 'signs-website-needs-redesign',
+        slug: 'signs-your-website-needs-a-redesign',
+        category: 'Website Redesign',
+        statusTag: 'Draft Editorial Note',
+        readTime: '4 min read',
+        title: 'Signs Your Website Needs a Redesign',
+        excerpt:
+          'If your website feels awkward on mobile, no longer reflects how far your business has grown, or creates hesitation instead of inquiries, a focused redesign helps bridge the gap.',
+        sections: [
+          {
+            heading: 'Outdated Visual Identity & Slow Pages',
+            body: 'Heavy unoptimized assets and dated templates make capable businesses appear behind the times even when their offline reputation is strong.',
+          },
+          {
+            heading: 'Updating Structure Around Current Goals',
+            body: 'A thoughtful redesign aligns navigation, SEO structure, and inquiry forms with the services and clients you want to attract today.',
+          },
+        ],
+        relatedLinks: [
+          { label: 'Request a Website Redesign', sectionId: 'contact' },
+          { label: 'View Selected Work', sectionId: 'portfolio' },
         ],
       },
     ] as BlogArticle[],
   },
 
   faqs: {
-    sectionLabel: 'FREQUENTLY ASKED QUESTIONS',
-    heading: 'Answers Before We Begin.',
+    sectionLabel: 'FAQS',
+    heading: 'Clear Answers Before We Start.',
     subheading:
-      'Clear answers about timelines, SEO setup, international collaboration, and how Webflown approaches every build.',
+      'Straightforward details on scope, collaboration, mobile responsiveness, and requesting a quote.',
     items: [
       {
-        id: 'faq-services',
-        question: 'What types of websites does Webflown design and develop?',
+        id: 'faq-types',
+        question: 'What types of websites do you create?',
         answer:
-          'Webflown specializes in Business Website Development, Conversion-Focused Landing Pages, Personal & Studio Portfolio Websites, and full Website Redesigns—each crafted with responsive layouts and clean code.',
-        relatedLink: { label: 'Explore all services', sectionId: 'services' },
+          'Webflown designs and develops business websites, focused landing pages, website redesigns, e-commerce websites, personal or studio portfolios, and SEO-friendly site structures tailored to your brand.',
+        relatedLink: { label: 'View services', sectionId: 'services' },
       },
       {
         id: 'faq-international',
-        question: 'Do you work with international clients outside Pakistan?',
+        question: 'Do you work with international clients?',
         answer:
-          'Yes. While Webflown is founded in Pakistan, projects are delivered remotely for businesses, startups, and professionals worldwide with clear milestone updates via email and WhatsApp.',
-        relatedLink: { label: 'See Decent Disposal client story', sectionId: 'portfolio' },
-      },
-      {
-        id: 'faq-seo',
-        question: 'Are websites built with SEO best practices included?',
-        answer:
-          'Every website includes clean semantic HTML, optimized page titles and meta descriptions, OpenGraph social cards, Schema.org structured data, internal linking architecture, and Google Search Console readiness.',
-        relatedLink: { label: 'Read our SEO guides in the blog', sectionId: 'blog' },
-      },
-      {
-        id: 'faq-process',
-        question: 'How does the project process work from start to launch?',
-        answer:
-          'We follow four transparent stages: Discovery (understanding your goals), Design (visual layout and UX direction), Development (responsive, functional build), and Launch (testing, SEO verification, and deployment).',
-        relatedLink: { label: 'View the 4-step process', sectionId: 'process' },
+          'Yes. Webflown is based in Pakistan and collaborates remotely with clients worldwide using clear written milestones, design reviews, email, and WhatsApp communication.',
+        relatedLink: { label: 'Start an inquiry', sectionId: 'contact' },
       },
       {
         id: 'faq-redesign',
-        question: 'Can you redesign my existing outdated website without losing my brand identity?',
+        question: 'Can you redesign an existing website?',
         answer:
-          'Yes. During a Website Redesign, we preserve your core brand trust while upgrading visual presentation, mobile responsiveness, page clarity, and inquiry conversion pathways.',
-        relatedLink: { label: 'Start a redesign inquiry', sectionId: 'contact' },
+          'Yes. Existing websites can be redesigned to improve visual polish, navigation clarity, mobile usability, page speed, and inquiry flow while preserving your brand identity.',
+        relatedLink: { label: 'Explore redesign service', sectionId: 'services' },
       },
       {
-        id: 'faq-start',
-        question: 'How do I get started or request a quote for my website?',
+        id: 'faq-timeline',
+        question: 'How long does a website project take?',
         answer:
-          'Simply submit your project details in the contact form below or message directly on WhatsApp (03303093773). Maira reviews every inquiry personally and replies promptly with next steps.',
-        relatedLink: { label: 'Go to project inquiry form', sectionId: 'contact' },
+          'Project duration depends on page count, design complexity, custom functionality, and how quickly content and feedback are shared. After reviewing your brief, a realistic milestone schedule is provided before work starts.',
+        relatedLink: { label: 'See project process', sectionId: 'process' },
+      },
+      {
+        id: 'faq-start-info',
+        question: 'What information do you need to start?',
+        answer:
+          'A short summary of your business, the main goal of the website, key pages or features needed, any existing logo or brand colors, and any reference websites you like are enough to kick off discovery.',
+        relatedLink: { label: 'Share project details', sectionId: 'contact' },
+      },
+      {
+        id: 'faq-maintenance',
+        question: 'Do you provide website maintenance?',
+        answer:
+          'Yes. Ongoing website maintenance and support are available for content updates, layout adjustments, technical checks, and post-launch refinements.',
+        relatedLink: { label: 'See maintenance service', sectionId: 'services' },
+      },
+      {
+        id: 'faq-mobile',
+        question: 'Will my website work on mobile devices?',
+        answer:
+          'Yes. Every website is built responsive by default so text sizing, grids, navigation menus, imagery, and forms remain comfortable and legible on mobile phones, tablets, and desktop displays.',
+        relatedLink: { label: 'See design approach', sectionId: 'why-webflown' },
+      },
+      {
+        id: 'faq-quote',
+        question: 'How can I request a project quote?',
+        answer:
+          'Fill out the project inquiry form below with your website type, country, preferred currency (PKR or USD), and project notes, or send a message directly on WhatsApp to discuss scope.',
+        relatedLink: { label: 'Request a quote', sectionId: 'contact' },
       },
     ] as FaqItem[],
   },
 
   contact: {
-    sectionLabel: 'CONTACT',
-    heading: "Let's Build Something Remarkable.",
-    text: "Have an idea for your next website? Let's turn it into a digital experience that represents your business beautifully and reaches new clients.",
-    primaryCta: "Let's Discuss Your Project",
+    sectionLabel: 'START A PROJECT',
+    heading: 'Have a Project in Mind?',
+    text: "Share what you're building and your business goals. I review every inquiry personally and reply with thoughtful next steps.",
+    primaryCta: 'Start Your Project',
+    whatsappCta: 'Chat on WhatsApp',
     websiteTypes: [
-      'Business Website',
-      'Landing Page',
-      'Portfolio Website',
+      'Business Website Development',
+      'Landing Page Design',
       'Website Redesign',
+      'E-commerce Website Design',
+      'Website Maintenance & Support',
+      'SEO-Friendly Website Structure',
       'Other',
     ],
+    countries: [
+      'Pakistan',
+      'United Arab Emirates',
+      'Saudi Arabia',
+      'United Kingdom',
+      'United States',
+      'Canada',
+      'Australia',
+      'Germany',
+      'Other / International',
+    ],
+    budgetPresets: {
+      PKR: [
+        'Under PKR 50,000',
+        'PKR 50,000 – 100,000',
+        'PKR 100,000 – 200,000',
+        'PKR 200,000+',
+        'Not sure yet — help me scope',
+      ],
+      USD: [
+        'Under $500',
+        '$500 – $1,200',
+        '$1,200 – $2,500',
+        '$2,500+',
+        'Not sure yet — help me scope',
+      ],
+    },
     consentText:
-      'I agree that Webflown may use the details I submit to respond to my inquiry.',
+      'I agree that Webflown may use the submitted details to respond to my project inquiry.',
   },
 
   footer: {
-    links: [
+    navigationLinks: [
       { label: 'Home', href: '#home' },
       { label: 'About', href: '#about' },
-      { label: 'Services', href: '#services' },
       { label: 'Portfolio', href: '#portfolio' },
       { label: 'Blog', href: '#blog' },
       { label: 'FAQs', href: '#faqs' },
       { label: 'Contact', href: '#contact' },
+    ],
+    serviceLinks: [
+      { label: 'Business Websites', preset: 'Business Website Development' },
+      { label: 'Landing Pages', preset: 'Landing Page Design' },
+      { label: 'Website Redesign', preset: 'Website Redesign' },
+      { label: 'E-commerce Design', preset: 'E-commerce Website Design' },
+      { label: 'Maintenance & SEO', preset: 'SEO-Friendly Website Structure' },
     ],
   },
 } as const;

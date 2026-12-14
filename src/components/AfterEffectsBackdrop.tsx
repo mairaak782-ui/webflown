@@ -2,68 +2,39 @@ export function AfterEffectsBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#180C08]"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#160D0A]"
     >
-      {/* Rich Sunset Vermilion to Warm Amber Gradient Field */}
+      {/* Restrained Dark Espresso Base with Gentle Breathing Burnt-Orange Ambient Light */}
       <div
-        className="absolute inset-0"
+        className="animate-ambient-breathe absolute inset-0"
         style={{
           background:
-            'radial-gradient(75% 75% at 50% 42%, rgba(255, 92, 28, 0.92) 0%, rgba(224, 128, 42, 0.72) 38%, rgba(74, 24, 12, 0.88) 76%, rgba(16, 8, 6, 0.98) 100%)',
+            'radial-gradient(58% 68% at 54% 44%, rgba(241, 90, 36, 0.36) 0%, rgba(120, 42, 18, 0.44) 38%, rgba(36, 19, 15, 0.94) 76%, #160D0A 100%)',
         }}
       />
 
-      {/* Ambient Warm Halo */}
+      {/* Soft Champagne Rim Glow Centered Behind Portrait */}
       <div
-        className="absolute -top-[16%] left-[12%] h-[108%] w-[76%] rounded-full"
+        className="animate-ambient-breathe absolute -top-[10%] left-[22%] h-[95%] w-[56%] rounded-full"
         style={{
+          animationDelay: '1.5s',
           background:
-            'radial-gradient(circle, rgba(255, 160, 58, 0.42) 0%, rgba(255, 85, 26, 0.2) 45%, rgba(255, 85, 26, 0) 75%)',
+            'radial-gradient(circle, rgba(215, 173, 131, 0.18) 0%, rgba(241, 90, 36, 0.12) 44%, rgba(22, 13, 10, 0) 74%)',
         }}
       />
 
-      {/* Crisp Flowing Sunset Light Curves */}
-      <svg
-        viewBox="0 0 1600 720"
-        preserveAspectRatio="none"
-        className="absolute -left-[4%] top-[6%] h-[92%] w-[112%] opacity-70"
-      >
-        <defs>
-          <linearGradient id="sunset-silk-1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FFA03A" stopOpacity="0" />
-            <stop offset="35%" stopColor="#FFA03A" stopOpacity="0.34" />
-            <stop offset="70%" stopColor="#FFF8F2" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#FF551A" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        <path
-          d="M0 360 C 340 220, 640 480, 980 300 C 1240 165, 1420 350, 1600 245"
-          fill="none"
-          stroke="url(#sunset-silk-1)"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M0 415 C 360 280, 670 520, 1020 355 C 1270 235, 1440 395, 1600 305"
-          fill="none"
-          stroke="url(#sunset-silk-1)"
-          strokeWidth="1"
-          opacity="0.55"
-        />
-      </svg>
-
-      {/* Lightweight Transform-Only Glass Light Sweep */}
+      {/* Subtle Diagonal Studio Light Sweep (Transform-Only) */}
       <div
-        className="animate-glass-sweep absolute inset-y-0 left-0 w-1/3"
+        className="animate-ambient-sweep absolute inset-y-0 left-0 w-1/3"
         style={{
           background:
-            'linear-gradient(90deg, rgba(255,248,242,0) 0%, rgba(255,248,242,0.08) 50%, rgba(255,248,242,0) 100%)',
+            'linear-gradient(90deg, rgba(245,239,231,0) 0%, rgba(245,239,231,0.05) 50%, rgba(245,239,231,0) 100%)',
         }}
       />
 
-      {/* Edge Contrast Vignette for Crisp Typography Legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#120806]/65 via-transparent to-[#120806]/55" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0E0908]/95 via-transparent to-[#180B07]/35" />
+      {/* Contrast Scrims Ensuring Crisp Headline & Card Legibility */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#160D0A]/88 via-[#160D0A]/35 to-[#160D0A]/80" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#160D0A] via-transparent to-[#160D0A]/45" />
     </div>
   );
 }

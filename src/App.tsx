@@ -1,9 +1,11 @@
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { BlogSection } from './components/BlogSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { IntroSection } from './components/IntroSection';
 import { KineticMarquee } from './components/KineticMarquee';
 import { LegalPage } from './components/LegalPage';
 import { Navbar } from './components/Navbar';
@@ -13,7 +15,8 @@ import { ProcessSection } from './components/ProcessSection';
 import { ProjectInquiryForm } from './components/ProjectInquiryForm';
 import { FloatingNavigator } from './components/SectionNavButtons';
 import { ServicesSection } from './components/ServicesSection';
-import { SkillsSection } from './components/SkillsSection';
+import { StudioAdvantageSection } from './components/StudioAdvantageSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { UnsubscribePage } from './components/UnsubscribePage';
 import { WhyChooseSection } from './components/WhyChooseSection';
 import { studioConfig } from './config/studioConfig';
@@ -58,6 +61,7 @@ export default function App() {
       document.head.appendChild(canonicalTag);
     }
     canonicalTag.setAttribute('href', canonicalUrl);
+
     let ogUrlTag = document.querySelector('meta[property="og:url"]');
     if (!ogUrlTag) {
       ogUrlTag = document.createElement('meta');
@@ -113,15 +117,16 @@ export default function App() {
               document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' });
             }}
             onStartProject={() => scrollToInquiryWithService()}
-            onSelectService={(type) => scrollToInquiryWithService(type)}
           />
           <KineticMarquee />
+          <IntroSection />
+          <PortfolioSection onSelectService={(type) => scrollToInquiryWithService(type)} />
           <AboutSection />
           <ServicesSection onSelectService={(type) => scrollToInquiryWithService(type)} />
-          <PortfolioSection onSelectService={(type) => scrollToInquiryWithService(type)} />
-          <SkillsSection />
+          <StudioAdvantageSection onSelectService={(type) => scrollToInquiryWithService(type)} />
           <WhyChooseSection />
           <ProcessSection />
+          <TestimonialsSection />
           <BlogSection />
           <FaqSection />
           <ProjectInquiryForm presetWebsiteType={presetWebsiteType} />
@@ -162,11 +167,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E0908] text-[#FFF8F2]">
+    <div className="min-h-screen overflow-x-clip bg-[#160D0A] text-[#F5EFE7]">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       {renderPage()}
-      <Footer onNavigate={navigate} />
+      <Footer
+        onNavigate={navigate}
+        onSelectService={(type) => scrollToInquiryWithService(type)}
+      />
       <FloatingNavigator currentPath={currentPath} onNavigate={navigate} />
+      <SpeedInsights route={currentPath} />
     </div>
   );
 }
